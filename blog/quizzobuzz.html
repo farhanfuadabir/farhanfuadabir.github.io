@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>QuizzoBuzz: settling who pressed first · Farhan Fuad Abir</title>
+<meta name="author" content="Farhan Fuad Abir" />
+<meta name="description" content="A six-terminal quiz buzzer system built around an ATmega8A microcontroller, with custom PCBs and a two-wire link to each terminal." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="QuizzoBuzz: settling who pressed first" />
+<meta property="og:description" content="A six-terminal quiz buzzer system built around an ATmega8A microcontroller, with custom PCBs and a two-wire link to each terminal." />
+<meta property="og:url" content="https://farhanfuadabir.github.io/blog/quizzobuzz.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/blog/quizzobuzz-system.jpg" />
+<link rel="canonical" href="https://farhanfuadabir.github.io/blog/quizzobuzz.html" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "QuizzoBuzz: settling who pressed first",
+  "description": "A six-terminal quiz buzzer system built around an ATmega8A microcontroller, with custom PCBs and a two-wire link to each terminal.",
+  "url": "https://farhanfuadabir.github.io/blog/quizzobuzz.html",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/quizzobuzz-system.jpg",
+  "datePublished": "2026-12-24",
+  "author": {
+    "@type": "Person",
+    "@id": "https://farhanfuadabir.github.io/#person",
+    "name": "Farhan Fuad Abir",
+    "url": "https://farhanfuadabir.github.io/"
+  },
+  "keywords": [
+    "embedded systems",
+    "AVR",
+    "ATmega8A",
+    "PCB design",
+    "circuit design"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="index.html">Blog</a>
+    <a href="../cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="post">
+  <p class="crumb"><a href="../index.html">Home</a><span>›</span><a href="../projects.html">Projects</a><span>›</span><a href="index.html">Blog</a></p>
+
+  <h1>QuizzoBuzz: settling who pressed first</h1>
+  <p class="byline">December 24, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
+
+  <p class="lead">Every quiz has the same argument: who pressed first? QuizzoBuzz is a six-terminal buzzer system I built with Md. Ahasan Atick Faisal at Quanfield Technologies to end it.</p>
+
+  <div class="quick">
+    <a href="https://github.com/farhanfuadabir/QuizzoBuzz" target="_blank" rel="noopener">Code and design files</a>
+    <a href="https://youtu.be/IMMR1gULcXM" target="_blank" rel="noopener">Video demo</a>
+    <a href="../projects.html">All projects</a>
+  </div>
+
+  <figure class="wide">
+    <img class="paper" src="../assets/img/blog/quizzobuzz-system.jpg" alt="Four white and black buzzer terminals with red buttons and coiled cables, connected to a grey control box. One terminal is lit." width="1200" height="800" loading="lazy">
+    <figcaption>Four of the terminals and the control box, with one terminal lit.</figcaption>
+  </figure>
+
+  <h2>How it works</h2>
+  <p>Each team gets a terminal with a large button and a light. Cables run from the terminals to a control box, where an <strong>ATmega8A</strong> microcontroller manages the system.</p>
+
+  <h2>The interesting part: two wires</h2>
+  <p>A terminal has to send a button press to the control box, and the control box has to switch that terminal’s light on. The simple approach uses separate wires for each job. We designed a control circuit that carries both directions over <strong>just two wires</strong>, which keeps the long cables thin and easy to handle.</p>
+
+  <h2>What I did</h2>
+  <ul>
+    <li>Designed the circuits and PCBs in Proteus.</li>
+    <li>Programmed the AVR microcontroller in Atmel Studio.</li>
+  </ul>
+  <p>The terminal cases were designed in Tinkercad. The schematic, PCB layout and firmware are all on <a href="https://github.com/farhanfuadabir/QuizzoBuzz" target="_blank" rel="noopener">GitHub</a>.</p>
+
+  <figure class="wide">
+    <img class="paper" src="../assets/img/blog/quizzobuzz-terminal.jpg" alt="Close-up of a buzzer terminal with a red push button on top and a red indicator light on the front." width="1200" height="800" loading="lazy">
+    <figcaption>A terminal up close.</figcaption>
+  </figure>
+
+</main>
+
+<footer class="post-foot">
+  <span><a href="index.html">← All posts</a></span>
+  <span>© 2026 Farhan Fuad Abir</span>
+</footer>
+
+</body>
+</html>

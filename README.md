@@ -2,21 +2,23 @@
 
 Personal site for Farhan Fuad Abir, live at <https://farhanfuadabir.github.io/>.
 
-A single hand-written static page. No build step, no framework, no dependencies.
+Hand-written static pages. No build step, no framework, no dependencies.
 
 ## Layout
 
 ```
-index.html          home: about, now, updates, selected work
-publications.html   the complete publication list
-projects.html       research and hardware projects, written up
+index.html          home: intro, domains, skills, featured work, experience, updates
+publications.html   every publication, with a one-line summary each
+projects.html       research and hardware projects
 cv.html             CV as a web page, with the PDF linked
-offline.html        teaching, community, competitions (not linked from home)
-blog/               plain-language write-ups of papers (light, Google Research-style layout)
-assets/style.css    every page except blog/ shares this one stylesheet
-assets/blog.css     stylesheet for blog/
-assets/img/blog/    figures used by blog posts
-assets/cv.pdf       CV PDF, linked from the header and cv.html
+offline.html        teaching, community, competitions (linked from page footers)
+blog/index.html     list of posts
+blog/*.html         plain-language write-ups of papers and projects
+llms.txt            plain-text profile for AI tools and recruiters' parsers
+assets/style.css    every page except blog posts (also used by blog/index.html)
+assets/blog.css     blog posts
+assets/img/blog/    figures used by posts
+assets/cv.pdf       CV PDF, linked from cv.html
 assets/img/         profile photo
 .nojekyll           serve raw HTML instead of running Jekyll
 robots.txt
@@ -25,30 +27,35 @@ sitemap.xml
 
 ## Editing
 
-Open the page you want and edit it. Content blocks are marked with HTML comments
-(`<!-- INTRO -->`, `<!-- ABOUT -->`, `<!-- NOW -->`, `<!-- UPDATES -->`,
-`<!-- PUBLICATIONS -->`, `<!-- PROJECTS -->`, `<!-- CONTACT -->`).
+Open the page you want and edit it. The home page is split up with HTML comments
+(`<!-- INTRO -->`, `<!-- DOMAINS -->`, `<!-- SKILLS -->`, `<!-- FEATURED WORK -->`,
+`<!-- EXPERIENCE -->`, `<!-- UPDATES -->`, `<!-- CONTACT -->`).
+
+### Changing a skill
+
+Skills appear in four places. Change them together:
+
+1. the Skills section in `index.html`
+2. the `knowsAbout` list in the JSON-LD block in the head of `index.html`
+3. the Skills section in `cv.html`
+4. `llms.txt`
 
 ### Adding an update
 
-The `<!-- UPDATES -->` block on `index.html` carries a comment with a copy-paste
-template. Newest goes on top:
+Copy a row in the `<!-- UPDATES -->` section of `index.html`. Newest goes on top.
 
-```html
-<div class="update">
-  <div class="ud">Mon YYYY</div>
-  <div class="ub">What happened, in a sentence or two.</div>
-</div>
-```
+### Adding a paper
 
-Add `class="update pin"` to print the date in claret for something you want to stand out.
+Add an `<article class="pub">` to `publications.html`, an entry to the JSON-LD list in its
+head (raise `numberOfItems` too), and a line to `llms.txt`.
 
-### Styling
+### Adding a post
 
-All styles live in `assets/style.css`, shared by all five pages. Change a color once
-in the `:root` block at the top and every page follows.
+Copy an existing file in `blog/`, add a card to `blog/index.html`, and add the URL to
+`sitemap.xml`. Full posts are for work I led; other papers get a summary on the
+publications page.
 
-Preview locally:
+### Preview locally
 
 ```bash
 python3 -m http.server 8000   # then open http://localhost:8000
@@ -56,14 +63,13 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Deploy
 
-Push to `main`. GitHub Pages serves this user repo from `main` at the repo root;
+Push to `main`. GitHub Pages serves this repo from `main` at the root;
 the live site refreshes about a minute later.
 
 ## Design
 
-Dark mid-tone only. Graphite ground `#3B3B39`, bone text `#F4F1EA`, a single ochre accent
-`#E2A93B` (hover `#F0C069`). Type is Spectral (headings), Karla (body), and Red Hat Mono
-(labels and meta), loaded from Google Fonts. One ~660px column, generous whitespace,
-hairline dividers.
+White page, near-black text `#202124`, one blue accent `#1a73e8`. Type is Google Sans Flex
+(headings) and Google Sans Text (body), loaded from Google Fonts. Colors are set in the
+`:root` block at the top of each stylesheet.
 
-The previous al-folio Jekyll version of this site remains in the git history.
+Older versions of this site remain in the git history.

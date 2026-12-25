@@ -1,0 +1,62 @@
+# Farhan Fuad Abir
+
+> PhD researcher in Computer Engineering at the University of Central Florida (UCF). Builds machine learning for medical imaging, agentic AI for medical annotation, and models for wearable biosignals. Expected graduation December 2027. Open to Summer 2027 research and machine learning internships. Based in Orlando, Florida.
+
+- Email: farhan.fuad@ucf.edu
+- Google Scholar: https://scholar.google.com/citations?user=0J-OtKAAAAAJ
+- GitHub: https://github.com/farhanfuadabir
+- LinkedIn: https://www.linkedin.com/in/farhanfuadabir
+- ORCID: https://orcid.org/0000-0001-7203-5876
+
+## Skills
+
+- Machine learning: deep learning, computer vision, medical image analysis, multimodal fusion (images and tabular data), multiple instance learning, foundation-model embeddings, object detection (YOLOv11), anomaly detection (VAE, LSTM), semi-supervised learning, reinforcement learning, neuro-symbolic methods
+- Generative AI: diffusion models, Stable Diffusion, LoRA fine-tuning, textual inversion, image-to-image refinement
+- Agentic AI and LLMs: LLM agents, agent memory and knowledge bases, human-in-the-loop annotation, LLM-assisted feature extraction
+- Evaluation and explainability: patient-grouped cross-validation, confidence intervals, ablation studies, class activation maps
+- Data: breast ultrasound, endoscopic ultrasound video, clinical tabular data, smartwatch data, PPG, ECG, IMU and flex sensors, time series
+- Frameworks and tools: PyTorch, TensorFlow, Keras, scikit-learn, CVAT, Django, Git, Linux
+- Programming: Python, C/C++, MATLAB, HTML/CSS
+- Embedded systems: ESP32, AVR, Arduino, Raspberry Pi, firmware, PCB design (Proteus, Eagle), IoT devices
+
+## Experience
+
+- Graduate Research Assistant, UCF, with Dr. Laura J. Brattain (Aug 2024 to present): multimodal ultrasound diagnosis, diffusion-based augmentation, and agentic AI for endoscopic ultrasound
+- Graduate Research Assistant, UCF, with Dr. Rickard Ewetz (Oct 2022 to Aug 2024): interpretable, neuro-symbolic reinforcement learning
+- Research Assistant, Qatar University Machine Learning Group (Aug 2021 to Aug 2022): smartwatch anomaly detection and an IoT IV dispenser
+- Biomedical Engineer, Datasoft Manufacturing & Assembly (Jul to Sep 2021): vitals monitors for telemedicine
+- Embedded Systems Engineer, Quanfield Technologies (Jun 2016 to Jan 2018): competition timing and buzzer systems
+
+## Education
+
+- PhD in Computer Engineering, University of Central Florida (2024 to present, expected December 2027)
+- MS in Computer Engineering, University of Central Florida (2022 to 2024), GPA 3.89
+- BSc in Electrical and Electronic Engineering, University of Dhaka (2016 to 2020)
+
+## Publications
+
+- [Multimodal Multiple Instance Learning for Fibroepithelial Tumor Diagnosis in Breast Ultrasound](https://doi.org/10.64898/2026.09.07.26362448): MICCAI 2026 · Deep-Brea3th Workshop. First author. Tells two look-alike breast tumors apart using all of a patient’s ultrasound images and three clinical variables. Reached 0.780 AUC-ROC on 688 patients from 14 sites, better than either source alone.
+- [Real-Time Median Nerve and Vessel Tracking in Ultrasound on Resource-Constrained Devices](https://doi.org/10.1109/embc60369.2026.11837011): IEEE EMBC 2026. Follows the median nerve and nearby vessels in live ultrasound, on devices with limited computing power.
+- [Hybrid Diffusion Model for Breast Ultrasound Image Augmentation](https://doi.org/10.1109/ISBI61048.2026.11515745): IEEE ISBI 2026 · NeurIPS 2025 Imageomics Workshop. First author. Adapts Stable Diffusion to generate breast ultrasound images that keep their natural speckle. A refinement step brought the images measurably closer to real scans.
+- [AI-FLEET: Phase I—Multimodal Deep Learning Model for Phyllodes Tumor Classification](https://doi.org/10.1245/s10434-026-19179-y): Annals of Surgical Oncology · 2026. The clinical report on using ultrasound and clinical data to separate benign from borderline or malignant phyllodes tumors in 81 patients. First phase of a larger diagnostic program.
+- [Multimodal Deep Learning for Phyllodes Tumor Classification from Ultrasound and Clinical Data](https://doi.org/10.1109/bsn66969.2025.11337546): IEEE BSN 2025. First author. A dual-branch network that reads an ultrasound image and clinical data together. Adding clinical data raised AUC-ROC from 0.892 to 0.943 in cross-validation.
+- [PCovNet+: A CNN-VAE anomaly detection framework with LSTM embeddings for smartwatch-based COVID-19 detection](https://doi.org/10.1016/j.engappai.2023.106130): Engineering Applications of AI · 2023. First author. Learns each person’s normal resting heart rate and flags departures from it. Flagged 47% of 68 cases before symptoms and another 27% after.
+- [Machine learning-based classification of healthy and impaired gaits using 3D-GRF signals](https://doi.org/10.1016/j.bspc.2022.104448): Biomedical Signal Processing and Control · 2023. Separates healthy from impaired walking using the forces a foot puts on the ground. Using all three force directions worked better than vertical force alone.
+- [NABNet: A Nested Attention-guided BiConvLSTM network for a robust prediction of Blood Pressure components from reconstructed Arterial Blood Pressure waveforms using PPG and ECG signals](https://doi.org/10.1016/j.bspc.2022.104247): Biomedical Signal Processing and Control · 2023. Estimates blood pressure without a cuff, by rebuilding the arterial pressure waveform from PPG and ECG signals.
+- [PCovNet: A presymptomatic COVID-19 detection framework using deep learning model using wearables data](https://doi.org/10.1016/j.compbiomed.2022.105682): Computers in Biology and Medicine · 2022. First author. The first version of the smartwatch detector, with a separate model trained on each person’s healthy days.
+- [Exploiting domain transformation and deep learning for hand gesture recognition using a low-cost dataglove](https://doi.org/10.1038/s41598-022-25108-2): Scientific Reports · 2022. Equal contribution. Recognizes 40 American Sign Language signs with a sensor glove we built, tested on people the model had never seen.
+- [Sensor Dataglove for Real-time Static and Dynamic Hand Gesture Recognition](https://doi.org/10.1109/ICIEVicIVPR52578.2021.9564226): ICIEV 2021. Best Paper Award. The first dataglove paper: 17 gestures from 35 volunteers, recognized in real time.
+- [UPIC: User and position independent classical approach for locomotion and transportation modes recognition](https://doi.org/10.1145/3410530.3414343): ACM UbiComp-ISWC 2020 · Adjunct. 6th place, SHL Challenge. Works out how someone is traveling from phone sensor data, whoever they are and wherever they carry the phone.
+- [A pragmatic signal processing approach for nurse care activity recognition using classical machine learning](https://doi.org/10.1145/3410530.3414337): ACM UbiComp-ISWC 2020 · Adjunct. Recognizes 12 nursing activities from sensor data with a random forest.
+- [QCovSML: A reliable COVID-19 detection system using CBC biomarkers by a stacking machine learning model](https://doi.org/10.1016/j.compbiomed.2022.105284): Computers in Biology and Medicine · 2022. Screens for COVID-19 from a routine blood count. Averaged 0.967 AUC across six external datasets from three countries.
+- [A comprehensive review of COVID-19 detection techniques: From laboratory systems to wearable devices](https://doi.org/10.1016/j.compbiomed.2022.106070): Computers in Biology and Medicine · 2022. A review of the ways to detect COVID-19, from laboratory tests to wearable devices.
+- [A Review of Biomaterials and Associated Performance Metrics Analysis in Pre-Clinical Finite Element Model and in Implementation Stages for Total Hip Implant System](https://doi.org/10.3390/polym14204308): Polymers · 2022. A review of the materials used in hip implants and how they are evaluated, in simulation and in practice.
+- [Contactless Human Activity Analysis: An Overview of Different Modalities](https://doi.org/10.1007/978-3-030-68590-4_3): Springer · 2021 · Book chapter, pp. 83–112. First author. An overview of ways to recognize what people are doing without attaching sensors to them.
+
+## Pages
+
+- [Home](https://farhanfuadabir.github.io/)
+- [Publications](https://farhanfuadabir.github.io/publications.html)
+- [Projects](https://farhanfuadabir.github.io/projects.html)
+- [Blog](https://farhanfuadabir.github.io/blog/)
+- [CV](https://farhanfuadabir.github.io/cv.html)

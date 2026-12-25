@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>A low-cost glove that reads sign language gestures · Farhan Fuad Abir</title>
+<meta name="author" content="Farhan Fuad Abir" />
+<meta name="description" content="How we built an ESP32 dataglove with flex and motion sensors, and taught it to recognize American Sign Language signs from people it had never seen." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="A low-cost glove that reads sign language gestures" />
+<meta property="og:description" content="How we built an ESP32 dataglove with flex and motion sensors, and taught it to recognize American Sign Language signs from people it had never seen." />
+<meta property="og:url" content="https://farhanfuadabir.github.io/blog/asl-dataglove.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/pro_pic.jpg" />
+<link rel="canonical" href="https://farhanfuadabir.github.io/blog/asl-dataglove.html" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A low-cost glove that reads sign language gestures",
+  "description": "How we built an ESP32 dataglove with flex and motion sensors, and taught it to recognize American Sign Language signs from people it had never seen.",
+  "url": "https://farhanfuadabir.github.io/blog/asl-dataglove.html",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/dataglove-results.svg",
+  "datePublished": "2026-12-24",
+  "author": {
+    "@type": "Person",
+    "@id": "https://farhanfuadabir.github.io/#person",
+    "name": "Farhan Fuad Abir",
+    "url": "https://farhanfuadabir.github.io/"
+  },
+  "keywords": [
+    "wearable sensing",
+    "gesture recognition",
+    "American Sign Language",
+    "ESP32",
+    "embedded systems",
+    "deep learning"
+  ],
+  "about": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Exploiting domain transformation and deep learning for hand gesture recognition using a low-cost dataglove",
+      "url": "https://doi.org/10.1038/s41598-022-25108-2"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Sensor Dataglove for Real-time Static and Dynamic Hand Gesture Recognition",
+      "url": "https://doi.org/10.1109/ICIEVicIVPR52578.2021.9564226"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="index.html">Blog</a>
+    <a href="../cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="post">
+  <p class="crumb"><a href="../index.html">Home</a><span>›</span><a href="../publications.html">Publications</a><span>›</span><a href="index.html">Blog</a></p>
+
+  <h1>A low-cost glove that reads sign language gestures</h1>
+  <p class="byline">December 24, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
+
+  <p class="lead">Cameras can recognize hand gestures, but they need good light and a clear view. A glove with sensors in it does not. The catch is that datagloves have often been expensive, so we built one from low-cost, off-the-shelf parts.</p>
+
+  <p>It started as my undergraduate capstone at the University of Dhaka with Md. Ahasan Atick Faisal. It led to a <strong>Best Paper award at ICIEV 2021</strong> and a <a href="https://doi.org/10.1038/s41598-022-25108-2" target="_blank" rel="noopener"><em>Scientific Reports</em> paper</a> in 2022, on which the two of us are equal contributors.</p>
+
+  <div class="quick">
+    <a href="https://doi.org/10.1038/s41598-022-25108-2" target="_blank" rel="noopener">Scientific Reports paper</a>
+    <a href="https://github.com/farhanfuadabir/ASL-DataGlove" target="_blank" rel="noopener">Code</a>
+    <a href="https://figshare.com/articles/dataset/ASL-Sensor-Dataglove-Dataset_zip/20031017" target="_blank" rel="noopener">Dataset</a>
+    <a href="https://www.youtube.com/watch?v=JfePNcJKkbE" target="_blank" rel="noopener">Video demo</a>
+  </div>
+
+  <h2>The hardware</h2>
+  <ul>
+    <li><strong>Five flex sensors</strong>, one per finger, measure how far each finger bends.</li>
+    <li><strong>An MPU-6050 motion sensor</strong> tracks acceleration and rotation, which gives the hand’s orientation and movement.</li>
+    <li><strong>An ESP32 microcontroller</strong> reads the sensors and sends the data on, by cable or wirelessly.</li>
+  </ul>
+
+  <h2>First version: real-time gestures</h2>
+  <p>For the ICIEV paper, 35 volunteers performed 14 static and 3 moving gestures. Classical machine learning was enough here. A k-nearest neighbors classifier reached 99.53% accuracy on static gestures and 98.64% on moving ones, in real time.</p>
+
+  <h2>Second version: American Sign Language</h2>
+  <p>ASL is harder, because many signs look alike and everyone signs a little differently. We recorded 40 signs from 25 people: 24 static signs, all letters, and 16 that involve movement.</p>
+
+  <div class="numbers">
+    <div><div class="v">40</div><div class="l">ASL signs: 24 static and 16 with movement</div></div>
+    <div><div class="v">25</div><div class="l">people, each repeating every sign 10 times</div></div>
+    <div><div class="v">100 Hz</div><div class="l">sampling rate, in 1.5-second recordings</div></div>
+  </div>
+
+  <p>People sign at different speeds and have different hand sizes. For the moving signs, we turned the acceleration data into the path the hand traced through space, then drew that path as images. The shape of the path stays the same however fast someone signs. A neural network with separate branches then reads the finger, motion and image data together.</p>
+
+  <h2>Tested on strangers</h2>
+  <p>We trained on 24 people and tested on the 25th, then repeated that for everyone. It is a tough test, because the model never sees the person it is judged on.</p>
+
+  <figure class="wide">
+    <img src="../assets/img/blog/dataglove-results.svg" alt="Bar chart of F1-scores: static signs 82.2%, signs with movement 97.4%." width="900" height="190" loading="lazy">
+    <figcaption>F1-score on people the model had not seen. Drawn from the results in the Scientific Reports paper.</figcaption>
+  </figure>
+
+  <p>Moving signs were recognized very well. Static signs were harder, for a physical reason: some letters differ only by a touch. In “u” the index and middle fingers touch, and in “v” they don’t, which a flex sensor can’t feel.</p>
+
+  <h2>Limitations</h2>
+  <p>Contact sensors on the thumb and between the first two fingers would probably fix many of those mix-ups. The glove also suits controlled settings better than everyday outdoor use, and recognizing single signs is a long way from translating a conversation.</p>
+
+  <div class="ack">
+    <h2>Acknowledgements</h2>
+    <p>This work was done with Md. Ahasan Atick Faisal, Mosabber Uddin Ahmed and Md Atiqur Rahman Ahad. Thank you to everyone who volunteered to wear the glove.</p>
+  </div>
+</main>
+
+<footer class="post-foot">
+  <span><a href="index.html">← All posts</a></span>
+  <span>© 2026 Farhan Fuad Abir</span>
+</footer>
+
+</body>
+</html>

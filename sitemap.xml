@@ -2,32 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://farhanfuadabir.github.io/</loc>
-    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://farhanfuadabir.github.io/blog/multimodal-mil-fibroepithelial-tumors.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://farhanfuadabir.github.io/publications.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://farhanfuadabir.github.io/projects.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://farhanfuadabir.github.io/cv.html</loc>
-    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/multimodal-mil-fibroepithelial-tumors.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/hybrid-diffusion-breast-ultrasound.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/multimodal-phyllodes-classification.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/pcovnet-smartwatch-covid-detection.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/asl-dataglove.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/quizzobuzz.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://farhanfuadabir.github.io/blog/archerclock.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://farhanfuadabir.github.io/offline.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
 </urlset>

@@ -3,165 +3,148 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#3B3B39" />
+<meta name="theme-color" content="#ffffff" />
 <title>Projects · Farhan Fuad Abir</title>
 <meta name="author" content="Farhan Fuad Abir" />
-<meta name="description" content="Research and hardware projects by Farhan Fuad Abir: multimodal ultrasound diagnostics, neuro-symbolic RL distillation, wearable COVID-19 detection, and an ASL dataglove." />
+<meta name="description" content="Projects by Farhan Fuad Abir: agentic AI for endoscopic ultrasound, multimodal breast ultrasound diagnosis, diffusion models, neuro-symbolic reinforcement learning, and embedded hardware." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Projects · Farhan Fuad Abir" />
+<meta property="og:description" content="Projects by Farhan Fuad Abir: agentic AI for endoscopic ultrasound, multimodal breast ultrasound diagnosis, diffusion models, neuro-symbolic reinforcement learning, and embedded hardware." />
 <meta property="og:url" content="https://farhanfuadabir.github.io/projects.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/pro_pic.jpg" />
 <link rel="canonical" href="https://farhanfuadabir.github.io/projects.html" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <div class="top">
-    <a class="name" href="index.html">← Farhan Fuad Abir</a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="publications.html">Publications</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="cv.html">CV</a>
-      <a href="offline.html">Offline</a>
-    </nav>
-  </div>
+<div class="bar"><div class="bar-in">
+  <a class="home" href="index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="publications.html">Publications</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="blog/index.html">Blog</a>
+    <a href="cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
 
   <header class="intro page">
-    <div class="eyebrow fade">Projects</div>
-    <h1 class="fade d1">Things I have built</h1>
-    <p class="say wide fade d2">The research threads I am pulling on right now, and the hardware and side projects that got me here. Most of the older ones are on <a href="https://github.com/farhanfuadabir" target="_blank" rel="noopener">GitHub</a>.</p>
+    <h1>Projects</h1>
+    <p class="say">Research I am working on now, and the hardware that got me here. More code is on <a href="https://github.com/farhanfuadabir" target="_blank" rel="noopener">GitHub</a>.</p>
   </header>
 
-  <!-- RESEARCH -->
   <section>
-    <p class="label">Research</p>
+    <h2>Research</h2>
 
-    <div class="proj lead">
-      <h3>Multimodal Ultrasound Intelligence</h3>
-      <span class="tag">Current · PhD</span>
-      <p>A pipeline that pairs B-mode ultrasound with a small set of clinical features to help radiologists work through Phyllodes tumors and pleural effusions. Two things make it hard: the tumors are rare, so labels are thin, and a confident wrong answer is worse than no answer.</p>
+    <div class="proj" id="agentic-eus">
+      <h3>Agentic AI for endoscopic ultrasound</h3>
+      <span class="tag">PhD · Ongoing</span>
+      <p>Labeling lesions in ultrasound video is slow, expert work. This grant-funded project aims to detect pancreatic masses and cysts in endoscopic ultrasound, and I lead its annotation team.</p>
       <ul>
-        <li><b>Feature-level fusion.</b> Dual-branch encoders learn from ultrasound sweeps and structured vitals separately, then cross-attention finds where the two agree.</li>
-        <li><b>A trust layer.</b> CAM and Grad-CAM++ saliency overlays tuned for sonographers, so a clinician can see which region drove the call.</li>
-        <li><b>Realistic data.</b> A diffusion module synthesizes B-mode variants for the minority classes, which eases the imbalance without teaching the model to memorize.</li>
+        <li><b>LLM agents</b> that speed up lesion detection with a semi-supervised approach.</li>
+        <li><b>An annotation platform</b> built on CVAT, with AI-assisted lesion tracking.</li>
+        <li><b>Memory-efficient agents</b> with domain knowledge bases, for medical use.</li>
       </ul>
-      <p>The whole thing runs in a Gradio review studio where physicians can scrub frames, toggle saliency, and audit the clinical context behind each prediction.</p>
-      <div class="plinks"><a href="https://arxiv.org/abs/2509.00213" target="_blank" rel="noopener">BSN 2025 paper</a><a href="https://arxiv.org/abs/2603.26834" target="_blank" rel="noopener">ISBI 2026 paper</a></div>
     </div>
 
     <div class="proj">
-      <h3>Ultrasound Landmark Detection</h3>
-      <span class="tag">Current · PhD</span>
-      <p>YOLOv11-based neck landmark localization with class-aware sampling, meant to guide ultrasound-driven procedures. The sampling matters more than the architecture here, since the interesting landmarks are the ones that show up least often.</p>
-      <p>The same thread led to real-time median nerve and vessel tracking that runs on resource-constrained devices, led by Mahad Ali and presented at EMBC 2026.</p>
-      <div class="plinks"><a href="https://cmsworkshops.com/EMBC2026/view_paper.php?PaperNum=3856&amp;SessionID=1035" target="_blank" rel="noopener">EMBC 2026 paper</a></div>
+      <h3>Multimodal breast ultrasound diagnosis</h3>
+      <span class="tag">PhD · 2024 to present</span>
+      <p>Models that combine ultrasound images with clinical data to classify rare breast tumors. The work grew from single images in 81 patients to whole-patient diagnosis in 688.</p>
+      <div class="plinks"><a href="blog/multimodal-mil-fibroepithelial-tumors.html">Patient-level diagnosis (MICCAI 2026 workshop)</a><a href="blog/multimodal-phyllodes-classification.html">Phyllodes tumor grading (BSN 2025)</a></div>
     </div>
 
     <div class="proj">
-      <h3>Neuro-Symbolic RL Distillation</h3>
-      <span class="tag">M.S. thesis</span>
-      <p>My master's work on pulling editable symbolic policies out of black-box reinforcement learning agents, advised by Dr. Rickard Ewetz.</p>
+      <h3>Synthetic breast ultrasound</h3>
+      <span class="tag">PhD · 2025</span>
+      <p>A Stable Diffusion pipeline, adapted with LoRA and textual inversion, that generates breast ultrasound images for small, imbalanced datasets.</p>
+      <div class="plinks"><a href="blog/hybrid-diffusion-breast-ultrasound.html">Read the post</a><a href="https://github.com/farhanfuadabir/hybrid_diffusion_ultrasound" target="_blank" rel="noopener">Code</a></div>
+    </div>
+
+    <div class="proj">
+      <h3>Real-time ultrasound landmark detection</h3>
+      <span class="tag">PhD</span>
+      <p>YOLOv11 detectors for neck landmarks in ultrasound, using class-aware sampling so that rare landmarks are not ignored. I also co-developed real-time nerve and vessel tracking for small devices, led by Mahad Ali and presented at EMBC 2026.</p>
+      <div class="plinks"><a href="https://doi.org/10.1109/embc60369.2026.11837011" target="_blank" rel="noopener">EMBC 2026 paper</a></div>
+    </div>
+
+    <div class="proj">
+      <h3>Neuro-symbolic reinforcement learning</h3>
+      <span class="tag">MS thesis · 2022 to 2024</span>
+      <p>Reinforcement learning agents can perform well without anyone being able to say why. My thesis distilled trained agents into symbolic policies that a person can read, advised by Dr. Rickard Ewetz.</p>
       <ul>
-        <li><b>LLM-assisted feature carving.</b> Prompting language models with environment specs and replay buffers to derive compact feature dictionaries for visual and continuous observation spaces.</li>
-        <li><b>Neural-guided extraction.</b> A teacher policy supervises a differentiable decision list constrained by temporal logic templates. Gradients and SAT-based pruning together keep the rules short enough for a human to read.</li>
-        <li><b>Editable safety envelopes.</b> Because the output is made of understandable predicates, a domain expert can patch a behavior without retraining anything.</li>
+        <li>An LLM-assisted method for extracting features from what an agent sees.</li>
+        <li>A neural-guided method for extracting symbolic models in continuous observation spaces.</li>
       </ul>
-      <p>It tracks high-performing agents on MuJoCo and gridworld tasks while showing what the policy actually attends to, which is the part I care about for safety-critical autonomy.</p>
     </div>
 
     <div class="proj">
       <h3>PCovNet and PCovNet+</h3>
-      <span class="tag">Qatar University</span>
-      <p>A CNN-VAE framework with LSTM embeddings that detects the earliest physiological signs of COVID-19 from commodity smartwatches.</p>
-      <ul>
-        <li>Learns a per-user baseline from raw PPG, accelerometer, and heart-rate traces, so it does not need a population average to compare against.</li>
-        <li>Hybrid reconstruction and prediction losses catch both slow drift and sudden spikes.</li>
-        <li>LSTM embeddings hold onto circadian rhythm, which cuts false alarms when someone changes their schedule or starts working out.</li>
-        <li>Light enough to run on a mobile gateway with federated fine-tuning.</li>
-      </ul>
-      <p>In longitudinal trials it flagged presymptomatic cases up to 36 hours before PCR confirmation.</p>
-      <div class="plinks"><a href="https://doi.org/10.1016/j.engappai.2023.106130" target="_blank" rel="noopener">PCovNet+ (EAAI)</a><a href="https://doi.org/10.1016/j.compbiomed.2022.105682" target="_blank" rel="noopener">PCovNet (CBM)</a></div>
+      <span class="tag">Qatar University · 2021 to 2022</span>
+      <p>Anomaly detection on smartwatch resting heart rate, to notice a possible COVID-19 infection early.</p>
+      <div class="plinks"><a href="blog/pcovnet-smartwatch-covid-detection.html">Read the post</a><a href="https://github.com/farhanfuadabir/PCovNet" target="_blank" rel="noopener">Code</a></div>
     </div>
   </section>
 
-  <!-- HARDWARE -->
   <section>
-    <p class="label">Hardware and open source</p>
+    <h2>Hardware and embedded systems</h2>
 
-    <div class="proj lead">
-      <h3>ASL-DataGlove</h3>
-      <span class="tag">Embedded ML · Wearables</span>
-      <p>A low-cost glove that reads American Sign Language gestures in real time. It began as my undergrad capstone and now does duty at outreach demos.</p>
-      <ul>
-        <li><b>Custom hardware.</b> A light, fabric-friendly glove with a flex sensor per finger, a 6-DOF IMU, and haptics for two-way cues. The board can be fabricated locally for under $35.</li>
-        <li><b>Datasets.</b> Two datasets covering 14 static and 3 dynamic gestures from 35 participants, capturing the between-person variation that most public sets flatten out.</li>
-        <li><b>Modeling.</b> A time-frequency embedding plus CNN pipeline, and a CNN-LSTM hybrid that runs on-device through TensorFlow Lite.</li>
-      </ul>
-      <p>It recognizes gestures in under 40 ms at better than 92% accuracy, and it is open source for community labs. The work became our Scientific Reports paper and won Best Paper at ICIEV 2021.</p>
-      <div class="plinks"><a href="https://github.com/farhanfuadabir/ASL-DataGlove" target="_blank" rel="noopener">GitHub</a><a href="https://doi.org/10.1038/s41598-022-25108-2" target="_blank" rel="noopener">Sci. Rep. paper</a></div>
+    <div class="proj">
+      <h3>ASL dataglove</h3>
+      <span class="tag">ESP32 · Flex and motion sensors</span>
+      <p>A low-cost glove that recognizes American Sign Language signs. It won Best Paper at ICIEV 2021 and led to a <em>Scientific Reports</em> article.</p>
+      <div class="plinks"><a href="blog/asl-dataglove.html">Read the post</a><a href="https://github.com/farhanfuadabir/ASL-DataGlove" target="_blank" rel="noopener">Code</a><a href="https://www.youtube.com/watch?v=JfePNcJKkbE" target="_blank" rel="noopener">Video</a></div>
     </div>
 
     <div class="proj">
-      <h3>SHL-2020</h3>
-      <span class="tag">Time-series · Activity recognition</span>
-      <p>My entry for the Sussex-Huawei Locomotion Challenge 2020, recognizing how someone is travelling from wearable sensor streams. It placed 6th, and the feature engineering behind it turned into two UbiComp papers.</p>
-      <div class="plinks"><a href="https://github.com/farhanfuadabir/SHL-2020" target="_blank" rel="noopener">GitHub</a><a href="https://doi.org/10.1145/3410530.3414343" target="_blank" rel="noopener">UPIC paper</a></div>
+      <h3>IV dispenser for burn patients</h3>
+      <span class="tag">IoT · Qatar University</span>
+      <p>An automatic, connected IV system. I designed the drip detector, the flow controller and the urine output monitor, and linked them to an IoT backend for real-time control.</p>
     </div>
 
     <div class="proj">
-      <h3>QuizzoBuzz</h3>
-      <span class="tag">Hardware · Embedded</span>
-      <p>A multi-terminal AVR buzzer system for live quiz competitions, built on custom PCBs. Someone had to settle who pressed first.</p>
-      <div class="plinks"><a href="https://github.com/farhanfuadabir/QuizzoBuzz" target="_blank" rel="noopener">GitHub</a></div>
+      <h3>Virtual Doctor vitals monitors</h3>
+      <span class="tag">IoT · Datasoft, 2021</span>
+      <p>Three devices that measure heart rate, blood pressure, blood oxygen and temperature for a telemedicine platform. I coordinated a team of six interns.</p>
     </div>
 
     <div class="proj">
       <h3>ArcherClock</h3>
-      <span class="tag">Hardware · Embedded</span>
-      <p>Timing and scoring hardware for archery competitions, using custom boards and Raspberry Pi gateways. Built during my embedded systems years at Quanfield Technologies.</p>
-      <div class="plinks"><a href="https://github.com/farhanfuadabir/ArcherClock" target="_blank" rel="noopener">GitHub</a></div>
+      <span class="tag">Raspberry Pi · MQTT · PCB design</span>
+      <p>A synchronized timer for archery competitions, with a custom display driver board and an Android remote.</p>
+      <div class="plinks"><a href="blog/archerclock.html">Read the post</a><a href="https://github.com/farhanfuadabir/ArcherClock" target="_blank" rel="noopener">Design files</a></div>
     </div>
 
     <div class="proj">
-      <h3>Virtual Doctor vitals</h3>
-      <span class="tag">IoT · Telemedicine</span>
-      <p>IoT vital monitoring devices measuring heart rate, blood pressure, SpO2, and temperature, wired into a telemedicine backend for real-time monitoring. I led a team of six interns on the integration at Datasoft.</p>
+      <h3>QuizzoBuzz</h3>
+      <span class="tag">AVR · PCB design</span>
+      <p>A six-terminal quiz buzzer that connects each terminal with just two wires.</p>
+      <div class="plinks"><a href="blog/quizzobuzz.html">Read the post</a><a href="https://github.com/farhanfuadabir/QuizzoBuzz" target="_blank" rel="noopener">Design files</a></div>
     </div>
   </section>
 
-  <!-- EARLIER -->
   <section>
-    <p class="label">Earlier and smaller</p>
+    <h2>Challenges and smaller projects</h2>
     <div class="rows">
-      <div class="r">
-        <div class="rk">2021</div>
-        <div class="rv"><b>Tothastu</b><span class="note">A minimalist Django blog platform, built for long-form writing.</span></div>
-      </div>
-      <div class="r">
-        <div class="rk">2020</div>
-        <div class="rv"><b>BioAI</b><span class="note">A BERT-based assistant that triages health-related questions.</span></div>
-      </div>
-      <div class="r">
-        <div class="rk">2018</div>
-        <div class="rv"><b>Pet Robot</b><span class="note">A companion robot that follows a colored tag around the room.</span></div>
-      </div>
-      <div class="r">
-        <div class="rk">2016</div>
-        <div class="rv"><b>Line Follower Robot</b><span class="note">Embedded control that stays on the line through bad lighting and slopes. It won at DUET in 2018. <a href="https://github.com/farhanfuadabir/Line-Follower-Robot" target="_blank" rel="noopener">GitHub</a></span></div>
-      </div>
+      <div class="r"><div class="rk">2020</div><div class="rv"><b>Sussex-Huawei Locomotion Challenge</b><span class="note">6th place. Recognizing how someone is traveling from phone sensors. <a href="https://github.com/farhanfuadabir/SHL-2020" target="_blank" rel="noopener">Code</a></span></div></div>
+      <div class="r"><div class="rk">2020</div><div class="rv"><b>BioAI</b><span class="note">A BERT-based assistant for health questions.</span></div></div>
+      <div class="r"><div class="rk">2021</div><div class="rv"><b>Tothastu</b><span class="note">A minimalist blog platform built with Django.</span></div></div>
+      <div class="r"><div class="rk">2018</div><div class="rv"><b>Pet Robot</b><span class="note">A Raspberry Pi robot that follows a colored tag. <a href="https://youtu.be/cpfAgBdUDX8" target="_blank" rel="noopener">Video</a></span></div></div>
+      <div class="r"><div class="rk">2016</div><div class="rv"><b>Line follower robot</b><span class="note">Champion at the DUET line follower competition in 2017. <a href="https://github.com/farhanfuadabir/Line-Follower-Robot" target="_blank" rel="noopener">Code</a></span></div></div>
     </div>
-    <p class="coauth">Odds and ends live on <a href="https://github.com/farhanfuadabir" target="_blank" rel="noopener">GitHub</a>.</p>
   </section>
 
   <footer>
     <span><a href="index.html">← Home</a></span>
+    <span><a href="offline.html">Teaching, community and competitions</a></span>
     <span>© 2026 Farhan Fuad Abir</span>
   </footer>
+</main>
 
-</div>
 </body>
 </html>

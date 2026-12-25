@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>ArcherClock: a synchronized timer for archery competitions · Farhan Fuad Abir</title>
+<meta name="author" content="Farhan Fuad Abir" />
+<meta name="description" content="A competition timing system using two Raspberry Pis, MQTT time sync, a custom display driver PCB and an Android remote." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="ArcherClock: a synchronized timer for archery competitions" />
+<meta property="og:description" content="A competition timing system using two Raspberry Pis, MQTT time sync, a custom display driver PCB and an Android remote." />
+<meta property="og:url" content="https://farhanfuadabir.github.io/blog/archerclock.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/pro_pic.jpg" />
+<link rel="canonical" href="https://farhanfuadabir.github.io/blog/archerclock.html" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ArcherClock: a synchronized timer for archery competitions",
+  "description": "A competition timing system using two Raspberry Pis, MQTT time sync, a custom display driver PCB and an Android remote.",
+  "url": "https://farhanfuadabir.github.io/blog/archerclock.html",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/archerclock-connectivity.svg",
+  "datePublished": "2026-12-24",
+  "author": {
+    "@type": "Person",
+    "@id": "https://farhanfuadabir.github.io/#person",
+    "name": "Farhan Fuad Abir",
+    "url": "https://farhanfuadabir.github.io/"
+  },
+  "keywords": [
+    "embedded systems",
+    "Raspberry Pi",
+    "MQTT",
+    "PCB design",
+    "IoT"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="index.html">Blog</a>
+    <a href="../cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="post">
+  <p class="crumb"><a href="../index.html">Home</a><span>›</span><a href="../projects.html">Projects</a><span>›</span><a href="index.html">Blog</a></p>
+
+  <h1>ArcherClock: a synchronized timer for archery competitions</h1>
+  <p class="byline">December 24, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
+
+  <p class="lead">In competition, archers shoot against the clock, and everyone on the range needs to see the same time. ArcherClock is a timing system I worked on at Quanfield Technologies with Md. Ahasan Atick Faisal.</p>
+
+  <div class="quick">
+    <a href="https://github.com/farhanfuadabir/ArcherClock" target="_blank" rel="noopener">Code and design files</a>
+    <a href="https://github.com/atick-faisal/Archer-Clock" target="_blank" rel="noopener">Android app</a>
+    <a href="https://www.youtube.com/watch?v=_82nGCiF96M" target="_blank" rel="noopener">Demo: normal mode</a>
+    <a href="https://www.youtube.com/watch?v=EWotnfpleiI" target="_blank" rel="noopener">Demo: alternate mode</a>
+  </div>
+
+  <h2>How it fits together</h2>
+  <ul>
+    <li><strong>Two Raspberry Pis</strong> control the displays, connected through a router by network cable.</li>
+    <li><strong>An MQTT server</strong> passes messages between them and keeps their clocks in sync.</li>
+    <li><strong>A custom circuit board</strong> drives the large display digits.</li>
+    <li><strong>An Android app</strong> lets an official run everything wirelessly.</li>
+  </ul>
+
+  <figure class="wide" style="max-width: 460px">
+    <img class="paper" src="../assets/img/blog/archerclock-connectivity.svg" alt="System diagram showing how the ArcherClock controllers, displays, router and Android app connect." width="571" height="807" loading="lazy">
+    <figcaption>How the parts of the system connect.</figcaption>
+  </figure>
+
+  <p>The timer has a normal mode and an alternate mode, and the app has a screen for each.</p>
+
+  <h2>What I did</h2>
+  <ul>
+    <li>Defined the protocol the parts of the system use to talk to each other.</li>
+    <li>Designed the PCB in Proteus. The repository has both versions of the board.</li>
+    <li>Used the Raspberry Pi to control the hardware and communicate with the mobile app.</li>
+  </ul>
+</main>
+
+<footer class="post-foot">
+  <span><a href="index.html">← All posts</a></span>
+  <span>© 2026 Farhan Fuad Abir</span>
+</footer>
+
+</body>
+</html>

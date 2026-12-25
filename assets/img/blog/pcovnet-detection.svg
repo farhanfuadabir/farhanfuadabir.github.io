@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" font-family="Google Sans Text, Roboto, Arial, sans-serif" font-size="14">
+<rect width="840" height="240" fill="#ffffff"/>
+<rect x="250" y="22" width="14" height="14" rx="3" fill="#1a73e8" stroke="none"/>
+<text x="272" y="34" fill="#202124">Before symptoms</text>
+<rect x="410" y="22" width="14" height="14" rx="3" fill="#8ab4f8" stroke="none"/>
+<text x="432" y="34" fill="#202124">After symptoms</text>
+<rect x="562" y="22" width="14" height="14" rx="3" fill="#ffffff" stroke="#5f6368"/>
+<text x="584" y="34" fill="#202124">Not detected</text>
+<text x="236" y="89" text-anchor="end" fill="#202124" font-weight="400">CNN-VAE alone</text>
+<rect x="251.0" y="64" width="171.6" height="40" rx="4" fill="#1a73e8" stroke="none"/>
+<text x="336.8" y="89" text-anchor="middle" fill="#ffffff" font-weight="500">31%</text>
+<rect x="424.6" y="64" width="222.0" height="40" rx="4" fill="#8ab4f8" stroke="none"/>
+<text x="535.6" y="89" text-anchor="middle" fill="#202124" font-weight="500">40%</text>
+<rect x="648.6" y="64" width="160.4" height="40" rx="4" fill="#ffffff" stroke="#5f6368"/>
+<text x="728.8" y="89" text-anchor="middle" fill="#202124" font-weight="500">29%</text>
+<text x="236" y="161" text-anchor="end" fill="#202124" font-weight="500">CNN-VAE + LSTM (PCovNet+)</text>
+<rect x="251.0" y="136" width="261.2" height="40" rx="4" fill="#1a73e8" stroke="none"/>
+<text x="381.6" y="161" text-anchor="middle" fill="#ffffff" font-weight="500">47%</text>
+<rect x="514.2" y="136" width="149.2" height="40" rx="4" fill="#8ab4f8" stroke="none"/>
+<text x="588.8" y="161" text-anchor="middle" fill="#202124" font-weight="500">27%</text>
+<rect x="665.4" y="136" width="143.6" height="40" rx="4" fill="#ffffff" stroke="#5f6368"/>
+<text x="737.2" y="161" text-anchor="middle" fill="#202124" font-weight="500">26%</text>
+<text x="530" y="222" text-anchor="middle" fill="#5f6368">Share of 68 people with COVID-19, by when the first alert came</text>
+</svg>
