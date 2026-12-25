@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" font-family="Google Sans Text, Roboto, Arial, sans-serif" font-size="15">
+<rect width="860" height="280" fill="#ffffff"/>
+<line x1="250.0" y1="20.0" x2="250.0" y2="216.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="250.0" y="238.0" text-anchor="middle" fill="#5f6368" font-weight="400" >0</text>
+<line x1="385.0" y1="20.0" x2="385.0" y2="216.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="385.0" y="238.0" text-anchor="middle" fill="#5f6368" font-weight="400" >0.25</text>
+<line x1="520.0" y1="20.0" x2="520.0" y2="216.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="520.0" y="238.0" text-anchor="middle" fill="#5f6368" font-weight="400" >0.5</text>
+<line x1="655.0" y1="20.0" x2="655.0" y2="216.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="655.0" y="238.0" text-anchor="middle" fill="#5f6368" font-weight="400" >0.75</text>
+<line x1="790.0" y1="20.0" x2="790.0" y2="216.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="790.0" y="238.0" text-anchor="middle" fill="#5f6368" font-weight="400" >1</text>
+<text x="236.0" y="50.0" text-anchor="end" fill="#202124" font-weight="500" >Days 0 to 14 only</text>
+<path d="M250.0 28.0h532.2a4 4 0 0 1 4 4v24a4 4 0 0 1 -4 4h-532.2z" fill="#1a73e8"/>
+<text x="796.2" y="50.0" text-anchor="start" fill="#202124" font-weight="500" font-family="Roboto Mono, Menlo, monospace">0.993</text>
+<text x="236.0" y="97.0" text-anchor="end" fill="#202124" font-weight="400" >+ days −20 to −10</text>
+<path d="M250.0 75.0h374.5a4 4 0 0 1 4 4v24a4 4 0 0 1 -4 4h-374.5z" fill="#9aa0a6" opacity=".55"/>
+<text x="638.5" y="97.0" text-anchor="start" fill="#202124" font-weight="500" font-family="Roboto Mono, Menlo, monospace">0.701</text>
+<text x="236.0" y="144.0" text-anchor="end" fill="#202124" font-weight="400" >+ recovery, after day 21</text>
+<path d="M250.0 122.0h208.8a4 4 0 0 1 4 4v24a4 4 0 0 1 -4 4h-208.8z" fill="#9aa0a6" opacity=".55"/>
+<text x="472.8" y="144.0" text-anchor="start" fill="#202124" font-weight="500" font-family="Roboto Mono, Menlo, monospace">0.394</text>
+<text x="236.0" y="191.0" text-anchor="end" fill="#202124" font-weight="400" >Every day after the baseline</text>
+<path d="M250.0 169.0h167.7a4 4 0 0 1 4 4v24a4 4 0 0 1 -4 4h-167.7z" fill="#9aa0a6" opacity=".55"/>
+<text x="431.7" y="191.0" text-anchor="start" fill="#202124" font-weight="500" font-family="Roboto Mono, Menlo, monospace">0.318</text>
+<text x="520.0" y="264.0" text-anchor="middle" fill="#5f6368" font-weight="400" >Precision: share of alerts on days labelled infectious</text>
+</svg>

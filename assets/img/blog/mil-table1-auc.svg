@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Google Sans Text, Roboto, Arial, sans-serif" font-size="14">
-<rect width="900" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Google Sans Text, Roboto, Arial, sans-serif" font-size="14">
+<rect width="960" height="300" fill="#ffffff"/>
 <line x1="300.0" x2="300.0" y1="30" y2="250" stroke="#e8eaed"/>
 <text x="300.0" y="270" text-anchor="middle" fill="#5f6368">0.60</text>
 <line x1="412.5" x2="412.5" y1="30" y2="250" stroke="#e8eaed"/>

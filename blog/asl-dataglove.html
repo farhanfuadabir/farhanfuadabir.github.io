@@ -86,6 +86,12 @@
   </div>
 
   <h2>The hardware</h2>
+
+  <figure class="wide">
+    <img class="paper" src="../assets/img/blog/dataglove-fig1-glove.jpg" alt="Photo of the dark green glove with five flex sensors along the fingers and a circuit board on the back of the hand, beside drawings of the flex sensor, motion sensor, voltage regulator and ESP32 module." width="1440" height="875" loading="lazy">
+    <figcaption>The glove and its parts: a flex sensor on each finger and a controller board on the back of the hand. Figure from the paper, CC BY 4.0.</figcaption>
+  </figure>
+
   <ul>
     <li><strong>Five flex sensors</strong>, one per finger, measure how far each finger bends.</li>
     <li><strong>An MPU-6050 motion sensor</strong> tracks acceleration and rotation, which gives the hand’s orientation and movement.</li>
@@ -93,7 +99,7 @@
   </ul>
 
   <h2>First version: real-time gestures</h2>
-  <p>For the ICIEV paper, 35 volunteers performed 14 static and 3 moving gestures. Classical machine learning was enough here. A k-nearest neighbors classifier reached 99.53% accuracy on static gestures and 98.64% on moving ones, in real time.</p>
+  <p>For the ICIEV paper, 30 volunteers performed 14 static gestures and 5 performed 3 moving ones. The gestures were easy to tell apart, so classical machine learning was enough. A k-nearest neighbors classifier reached 99.53% accuracy on static gestures and 98.64% on moving ones, in real time.</p>
 
   <h2>Second version: American Sign Language</h2>
   <p>ASL is harder, because many signs look alike and everyone signs a little differently. We recorded 40 signs from 25 people: 24 static signs, all letters, and 16 that involve movement.</p>
@@ -104,17 +110,52 @@
     <div><div class="v">100 Hz</div><div class="l">sampling rate, in 1.5-second recordings</div></div>
   </div>
 
-  <p>People sign at different speeds and have different hand sizes. For the moving signs, we turned the acceleration data into the path the hand traced through space, then drew that path as images. The shape of the path stays the same however fast someone signs. A neural network with separate branches then reads the finger, motion and image data together.</p>
+  <h2>Turning movement into pictures</h2>
+  <p>People sign at different speeds and have different hand sizes, so two recordings of the same sign can look very different as raw signals. What stays the same is the shape the hand traces in the air.</p>
+  <p>So for the moving signs, we converted acceleration into the path of the hand through space, then drew that path from three directions: front, side and top. The drawing looks similar however fast someone signs.</p>
+
+  <figure class="wide swipe">
+    <img class="paper" src="../assets/img/blog/dataglove-fig4-projection.png" alt="Diagram: three acceleration signals are integrated twice to give displacement, and the resulting 3D hand path is projected onto three planes to make three images." width="1440" height="824" loading="lazy">
+    <figcaption>From motion sensor to pictures. Acceleration is integrated twice to get position, and the path is drawn on three planes. Figure from the paper, CC BY 4.0.</figcaption>
+  </figure>
+
+  <p>That also turned the problem into image recognition, so we could use MobileNetV2, a network that had already learned from a large set of everyday photos. Separate branches handle each finger sensor and each path image, and their results are joined for the final decision. Static signs have no path to draw, so the network reads their sensor signals directly.</p>
 
   <h2>Tested on strangers</h2>
   <p>We trained on 24 people and tested on the 25th, then repeated that for everyone. It is a tough test, because the model never sees the person it is judged on.</p>
+  <p>For comparison, we ran three simpler methods on the same data: two classical ones that had done well in our first study, and a standard 1D convolutional network, a common choice for sensor signals.</p>
 
-  <figure class="wide">
-    <img src="../assets/img/blog/dataglove-results.svg" alt="Bar chart of F1-scores: static signs 82.2%, signs with movement 97.4%." width="900" height="190" loading="lazy">
-    <figcaption>F1-score on people the model had not seen. Drawn from the results in the Scientific Reports paper.</figcaption>
+  <figure class="wide swipe">
+    <img src="../assets/img/blog/dataglove-results.svg" alt="Two bar charts of F1-score. Static signs: logistic regression 81.3, random forest 81.1, 1D CNN 81.1, our network 82.2. Signs with movement: 94.1, 94.1, 89.3 and 97.4." width="820" height="272" loading="lazy">
+    <figcaption>F1-score by method. Our network is in blue. Drawn from Tables 1 and 3 of the paper.</figcaption>
   </figure>
 
-  <p>Moving signs were recognized very well. Static signs were harder, for a physical reason: some letters differ only by a touch. In “u” the index and middle fingers touch, and in “v” they don’t, which a flex sensor can’t feel.</p>
+  <p>The two halves tell different stories. For moving signs, turning paths into pictures paid off: 97.4%, against 94.1% for the classical methods and 89.3% for the 1D network reading the sensor signals directly.</p>
+  <p>For static signs, all four methods landed within about one point of each other. When very different models hit the same ceiling, the model is probably not the problem. The sensors are.</p>
+
+  <h2>Which signs get mixed up?</h2>
+  <p>A confusion matrix shows this directly. Each row is the sign someone made and each column is what the model called it, so a perfect result is a clean diagonal line.</p>
+
+  <figure class="wide swipe">
+    <img class="paper" src="../assets/img/blog/dataglove-fig6-confusion.png" alt="Two confusion matrices. The static one has a bright diagonal with visible off-diagonal errors for u and v, s and e, and c and o. The one for signs with movement is an almost clean diagonal." width="1440" height="732" loading="lazy">
+    <figcaption>Confusion matrices for static signs (a) and signs with movement (b). Figure from the paper, CC BY 4.0.</figcaption>
+  </figure>
+
+  <p>The moving signs are almost clean. The lowest score was 0.93 for “hello”, and “please” was perfect. The static signs have a few bright spots off the diagonal, and they come from the same small group of letters.</p>
+
+  <figure class="wide swipe">
+    <img src="../assets/img/blog/dataglove-letters.svg" alt="Bar chart of F1-score for each static letter, from 1.0 for g and w down to 0.41 for s. Seven letters fall below 0.7: t, o, e, v, u, c and s." width="820" height="262" loading="lazy">
+    <figcaption>F1-score for each static letter, with the seven below 0.7 in blue. Drawn from Table 2 of the paper, which does not list a score for “r”.</figcaption>
+  </figure>
+
+  <p>Fourteen letters scored above 0.8, and seven fell below 0.7. The reasons are physical:</p>
+  <ul>
+    <li><strong>u and v</strong> have the same finger bends. In “u” the index and middle fingers touch, and in “v” they don’t.</li>
+    <li><strong>c and o</strong> differ only in whether the thumb touches the other fingers.</li>
+    <li><strong>e and s</strong> are both close to a fist. What changes is whether the thumb sits below the fingertips or on top of the fingers.</li>
+    <li><strong>t</strong> tucks the thumb between two fingers, so to the glove it can look like “x” or “d”.</li>
+  </ul>
+  <p>A flex sensor measures bending, not touch, so more training can only help so much here.</p>
 
   <h2>Limitations</h2>
   <p>Contact sensors on the thumb and between the first two fingers would probably fix many of those mix-ups. The glove also suits controlled settings better than everyday outdoor use, and recognizing single signs is a long way from translating a conversation.</p>

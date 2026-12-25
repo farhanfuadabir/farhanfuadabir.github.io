@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 326" font-family="Google Sans Text, Roboto, Arial, sans-serif" font-size="15">
+<rect width="820" height="326" fill="#ffffff"/>
+<line x1="90.0" y1="260.0" x2="780.0" y2="260.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="78.0" y="265.0" text-anchor="end" fill="#5f6368" font-weight="400" >0.89</text>
+<line x1="90.0" y1="202.5" x2="780.0" y2="202.5" stroke="#e8eaed" stroke-width="1"/>
+<text x="78.0" y="207.5" text-anchor="end" fill="#5f6368" font-weight="400" >0.90</text>
+<line x1="90.0" y1="145.0" x2="780.0" y2="145.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="78.0" y="150.0" text-anchor="end" fill="#5f6368" font-weight="400" >0.91</text>
+<line x1="90.0" y1="87.5" x2="780.0" y2="87.5" stroke="#e8eaed" stroke-width="1"/>
+<text x="78.0" y="92.5" text-anchor="end" fill="#5f6368" font-weight="400" >0.92</text>
+<line x1="90.0" y1="30.0" x2="780.0" y2="30.0" stroke="#e8eaed" stroke-width="1"/>
+<text x="78.0" y="35.0" text-anchor="end" fill="#5f6368" font-weight="400" >0.93</text>
+<text x="90.0" y="284.0" text-anchor="middle" fill="#5f6368" font-weight="400" >48</text>
+<text x="262.5" y="284.0" text-anchor="middle" fill="#5f6368" font-weight="400" >45</text>
+<text x="435.0" y="284.0" text-anchor="middle" fill="#5f6368" font-weight="400" >42</text>
+<text x="607.5" y="284.0" text-anchor="middle" fill="#5f6368" font-weight="400" >39</text>
+<text x="780.0" y="284.0" text-anchor="middle" fill="#5f6368" font-weight="400" >36</text>
+<line x1="90.0" y1="179.5" x2="780.0" y2="179.5" stroke="#5f6368" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="435.0" y="170.5" text-anchor="middle" fill="#5f6368" font-weight="400" >Original images only: 0.904</text>
+<circle cx="206.7" cy="104.8" r="8" fill="#9aa0a6" stroke="#fff" stroke-width="2"/>
+<text x="218.7" y="124.8" text-anchor="start" fill="#202124" font-weight="500" >SD1.5</text>
+<circle cx="224.6" cy="64.5" r="8" fill="#9aa0a6" stroke="#fff" stroke-width="2"/>
+<text x="212.6" y="69.5" text-anchor="end" fill="#202124" font-weight="500" >+ textual inversion</text>
+<circle cx="645.4" cy="214.0" r="8" fill="#1a73e8" stroke="#fff" stroke-width="2"/>
+<text x="659.4" y="220.0" text-anchor="start" fill="#202124" font-weight="500" >+ refinement</text>
+<circle cx="712.2" cy="173.8" r="8" fill="#1a73e8" stroke="#fff" stroke-width="2"/>
+<text x="726.2" y="167.8" text-anchor="start" fill="#202124" font-weight="500" >+ both</text>
+<text x="435.0" y="310.0" text-anchor="middle" fill="#5f6368" font-weight="400" >FID (images are more realistic to the right)</text>
+<text x="90.0" y="16.0" text-anchor="start" fill="#5f6368" font-weight="400" >Classifier accuracy</text>
+</svg>

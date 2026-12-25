@@ -82,7 +82,7 @@
   <p>Most deep learning work on this problem classifies one ultrasound image at a time. That is not how a radiologist works. In practice, all the views of a lesion are interpreted together, alongside the patient’s context: their age, the lesion’s size, and other descriptors in the imaging report.</p>
   <p><strong>Multiple instance learning (MIL)</strong> matches that habit. Each patient becomes a “bag” of ultrasound images with a single diagnostic label attached to the whole bag rather than to each image. The model learns which images in the bag to lean on and produces one score per patient. In our data, a patient’s bag holds a median of 4 images, ranging from a single view up to 56, spanning different acquisition planes and repeated captures of the same lesion.</p>
 
-  <figure class="wide">
+  <figure class="wide swipe">
     <img class="paper" src="../assets/img/blog/mil-fig1-overview.png" alt="Diagram of the framework: a bag of ultrasound images is encoded by a frozen ultrasound foundation model and pooled by attention-based MIL into an image score; age, lesion size and echogenicity go through a gradient boosting learner to a clinical score; a logistic score fusion combines the two into the final prediction." width="1075" height="455" loading="lazy">
     <figcaption>Overview of the framework. A patient’s ultrasound images are encoded by a pretrained ultrasound foundation model and aggregated by attention-based MIL into an image score. Three structured clinical variables are modeled by a gradient boosting learner into a clinical score. A logistic score-fusion model combines the two scores into the final patient-level prediction.</figcaption>
   </figure>
@@ -110,8 +110,8 @@
   <h2>Key results</h2>
   <p>Clinical variables alone turned out to be a strong baseline: gradient boosting on age, lesion size and echogenicity reached 0.747 AUC-ROC, above image-only MIL at 0.699. Fusing the two streams inside a neural network (an MLP) did not improve on clinical evidence alone. The proposed logistic score fusion reached 0.780 AUC-ROC and 0.725 AUC-PR, and its advantage held against every other configuration after correction for multiple comparisons.</p>
 
-  <figure class="wide">
-    <img src="../assets/img/blog/mil-table1-auc.svg" alt="Bar chart of AUC-ROC with 95% confidence intervals: image-only MIL 0.699, clinical-only gradient boosting 0.747, neural fusion 0.745, logistic score fusion 0.780." width="900" height="300" loading="lazy">
+  <figure class="wide swipe">
+    <img src="../assets/img/blog/mil-table1-auc.svg" alt="Bar chart of AUC-ROC with 95% confidence intervals: image-only MIL 0.699, clinical-only gradient boosting 0.747, neural fusion 0.745, logistic score fusion 0.780." width="960" height="300" loading="lazy">
     <figcaption>Ablation on the fibroadenoma-vs-phyllodes task. Logistic score fusion improves on image-only MIL by +0.081 AUC-ROC (95% CI [+0.042, +0.119], p &lt; 0.001), on MLP fusion by +0.035 ([+0.003, +0.067], p = 0.030), and on clinical-only gradient boosting by +0.033 ([+0.013, +0.053], p = 0.001).</figcaption>
   </figure>
 
@@ -125,12 +125,12 @@
     <li><strong>Frozen encoders, not fine-tuned ones.</strong> Fine-tuning significantly degraded four of six image encoders (BiomedCLIP, DINOv2, ResNet50 and ViT-B). For USFM it gave a nominal rise from 0.699 to 0.716 that was not statistically significant (p = 0.35). On a cohort this size, fine-tuning a large encoder mostly buys overfitting.</li>
   </ul>
 
-  <figure class="wide">
+  <figure class="wide swipe">
     <img class="paper" src="../assets/img/blog/mil-fig2-roc.png" alt="Two ROC plots. Left: image stream poolers, ABMIL best at 0.699, image-level no-MIL lowest at 0.651. Right: clinical learners, gradient boosting best at 0.747." width="980" height="435" loading="lazy">
     <figcaption>ROC curves for the image stream (left) and the clinical stream (right), with AUC-ROC and patient-clustered 95% confidence intervals in the legends. Every MIL pooler sits above image-level prediction, and tree-based learners sit above linear and neural ones.</figcaption>
   </figure>
 
-  <figure class="wide">
+  <figure class="wide swipe">
     <img class="paper" src="../assets/img/blog/mil-fig3-encoders.png" alt="Left: paired bars of pretrained vs fine-tuned AUC-ROC for six encoders; fine-tuning lowers four of them. Right: radar plot of eight metrics for the six pretrained encoders with USFM the most balanced." width="1075" height="465" loading="lazy">
     <figcaption>Image-encoder comparison under patient-level MIL. Left: pretrained versus fine-tuned encoders; hatched bars mark changes that were not significant after Holm correction. Right: the six pretrained encoders across AUC-ROC, AUC-PR, accuracy, F1, sensitivity, specificity, PPV and NPV, with USFM the most balanced.</figcaption>
   </figure>

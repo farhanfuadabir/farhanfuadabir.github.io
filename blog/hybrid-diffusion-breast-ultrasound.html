@@ -11,7 +11,7 @@
 <meta property="og:title" content="Generating breast ultrasound images that keep their texture" />
 <meta property="og:description" content="A plain-language summary of our IEEE ISBI 2026 paper: adapting Stable Diffusion to breast ultrasound with LoRA, textual inversion and image-to-image refinement." />
 <meta property="og:url" content="https://farhanfuadabir.github.io/blog/hybrid-diffusion-breast-ultrasound.html" />
-<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/blog/isbi-fig2-samples.png" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/blog/isbi-fig2-samples.jpg" />
 <link rel="canonical" href="https://farhanfuadabir.github.io/blog/hybrid-diffusion-breast-ultrasound.html" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
   "headline": "Generating breast ultrasound images that keep their texture",
   "description": "A plain-language summary of our IEEE ISBI 2026 paper: adapting Stable Diffusion to breast ultrasound with LoRA, textual inversion and image-to-image refinement.",
   "url": "https://farhanfuadabir.github.io/blog/hybrid-diffusion-breast-ultrasound.html",
-  "image": "https://farhanfuadabir.github.io/assets/img/blog/isbi-fig2-samples.png",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/isbi-fig2-samples.jpg",
   "datePublished": "2026-12-24",
   "author": {
     "@type": "Person",
@@ -87,38 +87,63 @@
     <li><strong>Image-to-image refinement.</strong> Each generated image goes through a second, gentle pass that restores fine tissue detail without changing the overall picture.</li>
   </ul>
 
-  <figure class="wide">
+  <figure class="wide swipe">
     <img class="paper" src="../assets/img/blog/isbi-fig1-overview.png" alt="Three-stage diagram: prompt generation from labels, LoRA fine-tuning and token learning, then text-to-image generation followed by image-to-image refinement." width="1444" height="710" loading="lazy">
     <figcaption>The pipeline: (a) labels become prompts, (b) the model learns ultrasound through LoRA and a new token, (c) images are generated and then refined. Figure from the paper, CC BY 4.0.</figcaption>
   </figure>
 
+  <h2>The experiment</h2>
+  <p>We used BUSI, a public set of 780 breast ultrasound images. It is unbalanced: the 623 training images include 349 benign, 168 malignant and only 106 normal ones. We generated enough synthetic images to bring every class up to 350, then trained a ResNet18 classifier on the result.</p>
+  <p>To see what each step contributes, we ran five versions: the original images alone, plain Stable Diffusion v1.5 with LoRA, that plus refinement, that plus textual inversion, and that plus both. All five were tested on the same 157 real images.</p>
+
   <h2>What the images look like</h2>
 
   <figure class="wide">
-    <img class="paper" src="../assets/img/blog/isbi-fig2-samples.png" alt="Grid comparing real ultrasound images with four kinds of synthetic images for benign, malignant and normal classes." width="965" height="611" loading="lazy">
+    <img class="paper" src="../assets/img/blog/isbi-fig2-samples.jpg" alt="Grid comparing real ultrasound images with four kinds of synthetic images for benign, malignant and normal classes." width="1600" height="1012" loading="lazy">
     <figcaption>Real images (left column) beside four synthetic variants. SD1.5 is Stable Diffusion v1.5, TI is textual inversion, and Img2Img is the refinement step. Figure from the paper, CC BY 4.0.</figcaption>
   </figure>
 
-  <h2>Did it work?</h2>
-  <p>We tested on BUSI, a public set of 780 breast ultrasound images labeled benign, malignant or normal. We topped up each class to 350 training images with synthetic ones, then trained a ResNet18 classifier.</p>
-  <p><strong>The images became more realistic.</strong> The Fréchet Inception Distance (FID) measures how far generated images are from real ones. The refinement step lowered it both times we added it.</p>
+  <p>All four versions learned the anatomy: layers of tissue running across the image, and a shadow or bright band below the lesion. The classes differ in the right ways too. Benign lesions have smooth outlines and even texture, malignant ones are irregular and patchy, and normal images show no lesion.</p>
+  <p>The refinement step is easier to judge up close.</p>
 
   <figure class="wide">
+    <img class="paper" src="../assets/img/blog/isbi-fig2-detail.jpg" alt="Three malignant examples side by side: a real scan with grainy texture, a synthetic image that looks smooth, and the refined synthetic image with more grain." width="1500" height="472" loading="lazy">
+    <figcaption>Malignant examples, enlarged. Left: a real scan. Middle: Stable Diffusion with LoRA, where the tissue looks airbrushed. Right: the same image after refinement, with more of the grain back. Detail of a figure from the paper, CC BY 4.0.</figcaption>
+  </figure>
+
+  <p>The middle image has the right shapes but looks airbrushed. After refinement, the lesion and its surroundings regain some of the speckle you see in the real scan. The layout doesn’t change, because we kept the second pass gentle.</p>
+
+  <h2>Are they more realistic?</h2>
+  <p>Looks can mislead, so we also measured it. The Fréchet Inception Distance (FID) compares generated images with real ones, and lower is better.</p>
+
+  <figure class="wide swipe">
     <img src="../assets/img/blog/isbi-fid.svg" alt="Bar chart of FID: SD1.5 with LoRA 45.97, plus textual inversion 45.66, plus image-to-image refinement 38.34, plus both 37.18." width="900" height="300" loading="lazy">
     <figcaption>Image quality for each version of the pipeline, from Table 1 of the paper. The refinement step (blue) made the biggest difference.</figcaption>
   </figure>
 
-  <p><strong>The classifier barely changed.</strong> Results stayed close to training on the original images alone, and the version with the best image quality was not the one with the best accuracy.</p>
+  <p>Refinement did nearly all the work. It cut FID by about 8 points both times we added it. Textual inversion on its own hardly moved the score, from 45.97 to 45.66, and helped a little more when combined with refinement.</p>
+
+  <h2>Do they make a better classifier?</h2>
+  <p>This is where it got interesting. The most realistic images were not the most useful ones.</p>
+
   <div class="table"><table>
-    <thead><tr><th>Training images</th><th>Accuracy</th><th>F1-score</th><th>AUC-ROC</th></tr></thead>
+    <thead><tr><th>Training images</th><th>Accuracy</th><th>F1-score</th><th>AUC-ROC</th><th>PPV</th><th>FID</th></tr></thead>
     <tbody>
-      <tr><td>Original only</td><td>0.904</td><td>0.887</td><td>0.979</td></tr>
-      <tr><td>+ SD1.5 with LoRA</td><td>0.917</td><td>0.905</td><td>0.986</td></tr>
-      <tr><td>+ refinement</td><td>0.898</td><td>0.879</td><td>0.978</td></tr>
-      <tr><td>+ textual inversion</td><td>0.924</td><td>0.912</td><td>0.980</td></tr>
-      <tr><td>+ both</td><td>0.905</td><td>0.884</td><td>0.975</td></tr>
+      <tr><td>Original only</td><td>0.904</td><td>0.887</td><td>0.979</td><td>0.890</td><td>–</td></tr>
+      <tr><td>+ SD1.5 with LoRA</td><td>0.917</td><td>0.905</td><td><strong>0.986</strong></td><td>0.901</td><td>45.97</td></tr>
+      <tr><td>+ refinement</td><td>0.898</td><td>0.879</td><td>0.978</td><td>0.878</td><td>38.34</td></tr>
+      <tr><td>+ textual inversion</td><td><strong>0.924</strong></td><td><strong>0.912</strong></td><td>0.980</td><td><strong>0.906</strong></td><td>45.66</td></tr>
+      <tr><td>+ both</td><td>0.905</td><td>0.884</td><td>0.975</td><td>0.890</td><td><strong>37.18</strong></td></tr>
     </tbody>
   </table></div>
+
+  <figure class="wide swipe">
+    <img src="../assets/img/blog/isbi-realism-vs-accuracy.svg" alt="Scatter plot of classifier accuracy against FID. The two versions with refinement have the best FID, near 37 and 38, but accuracy near the 0.904 baseline. The two without refinement have FID near 46 and accuracy of 0.917 and 0.924." width="820" height="326" loading="lazy">
+    <figcaption>Realism against usefulness for the four synthetic versions. Refined versions (blue) are more realistic but no better for training. Drawn from Table 1 of the paper.</figcaption>
+  </figure>
+
+  <p>Adding textual inversion gave the best accuracy, 0.924, with images that scored among the least realistic. The two refined versions looked best and ended up level with using no synthetic images at all.</p>
+  <p>I would not read too much into the order, though. With 157 test images, the whole range from 0.898 to 0.924 comes down to about four images. The fair summary is that synthetic images did no real harm and gave no clear boost.</p>
   <p>That gap is the lesson I took from this project: a more realistic image is not automatically a more useful training example.</p>
 
   <h2>Limitations and what’s next</h2>

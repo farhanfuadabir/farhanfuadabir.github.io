@@ -95,20 +95,94 @@
     <li><strong>PCovNet+</strong> uses convolutional layers instead and adds an LSTM network that tracks longer trends. It first learns from healthy people and is then tuned to each person, which helps when someone has little data of their own.</li>
   </ul>
 
-  <h2>What we found</h2>
-  <p>In the first study, the more sensitive of two alert settings flagged all 25 people during the infectious period, 20 of them before symptoms began. The stricter setting flagged 11 before symptoms and missed 3.</p>
-  <p>The second study was larger and used a stricter setup. Adding the LSTM network raised the share caught before symptoms from 31% to 47%.</p>
+  <h2>Setting up a fair test</h2>
+  <p>We only knew when each person’s symptoms started, not when they were infected. So we split each person’s timeline around that day, using published research on how long people are contagious. The model learned from the days before day −20 and was tested on everything after. Any alert between day −7 and day 21 counted as a hit.</p>
 
-  <figure class="wide">
+  <figure class="wide swipe">
+    <img class="paper pad" src="../assets/img/blog/pcovnet-fig3-stages.png" alt="Timeline around symptom onset. Baseline period before day minus 20, non-infectious period from day minus 20 to minus 10, infectious period from day minus 7 to 21, and recovery after day 21." width="1440" height="379" loading="lazy">
+    <figcaption>How the first study divided each person’s timeline. Day 0 is when symptoms started. Figure from the PCovNet paper, © 2022 Elsevier, reused under its COVID-19 resource centre terms.</figcaption>
+  </figure>
+
+  <p>We also had to decide how unusual is unusual enough. We tried two alert settings:</p>
+  <ul>
+    <li><strong>Strict</strong> (MTE in the figures): alert only if the model’s error is larger than anything it saw in training.</li>
+    <li><strong>Sensitive</strong> (STE): alert if the error is more than three standard deviations above the training average.</li>
+  </ul>
+
+  <h2>What an alert looks like</h2>
+  <p>Here is one person from the first study. Their resting heart rate usually sat around 60 beats per minute. In early August it climbed to about 70, and the alerts began about a week before they reported symptoms.</p>
+
+  <figure class="wide swipe">
+    <img class="paper pad" src="../assets/img/blog/pcovnet-fig6-person.jpg" alt="Top: one person’s resting heart rate from July to November, rising from about 60 to 70 beats per minute around symptom onset on August 14. Below: model error for each hour, with red dots above the threshold clustered in the infectious period." width="1440" height="1449" loading="lazy">
+    <figcaption>One person over four months. Top: resting heart rate. Below: the model’s error for each hour under the strict and sensitive settings. Red dots are alerts, the shaded band is the assumed infectious period, and the red line is the first day of symptoms. Figure from the PCovNet paper, © 2022 Elsevier, reused under its COVID-19 resource centre terms.</figcaption>
+  </figure>
+
+  <p>The error jumps as the heart rate climbs and falls back as the person recovers. The sensitive setting also raises more stray alerts later in the autumn. That is the trade-off between the two settings in one picture.</p>
+
+  <h2>Results from the first study: 25 people</h2>
+  <p>Most people were not that clear-cut. Each row below is one person, each column is a day, and brighter squares mean more hours flagged that day.</p>
+
+  <figure class="wide swipe">
+    <img class="paper pad" src="../assets/img/blog/pcovnet-fig7-heatmap.jpg" alt="Two heat maps with 25 rows, one per person, and days from minus 30 to 60. Most bright squares fall inside the dashed infectious period, but several rows are nearly blank and two have alerts more than three weeks after symptoms." width="1440" height="1251" loading="lazy">
+    <figcaption>Hours flagged per day for all 25 people, with the strict setting on top and the sensitive one below. The dashed box is the assumed infectious period. Figure from the PCovNet paper, © 2022 Elsevier, reused under its COVID-19 resource centre terms.</figcaption>
+  </figure>
+
+  <p>Most of the bright squares fall inside the box, which is what we hoped for. But a handful of people account for much of it. Some rows are almost blank, and a couple of people still had long runs of alerts weeks after their symptoms began.</p>
+  <p>What matters most in practice is when the <em>first</em> alert came.</p>
+
+  <figure class="wide" style="max-width: 640px">
+    <img class="paper pad" src="../assets/img/blog/pcovnet-fig7-first-alert.png" alt="Bar charts of the day of first alert. With the sensitive setting, 20 people were flagged before symptoms and 5 within three days after. With the strict setting, 11 were flagged before symptoms." width="1300" height="789" loading="lazy">
+    <figcaption>The day of each person’s first alert, relative to symptoms. Figure from the PCovNet paper, © 2022 Elsevier, reused under its COVID-19 resource centre terms.</figcaption>
+  </figure>
+
+  <div class="numbers">
+    <div><div class="v">20 of 25</div><div class="l">flagged before symptoms with the sensitive setting</div></div>
+    <div><div class="v">11 of 25</div><div class="l">flagged before symptoms with the strict setting</div></div>
+    <div><div class="v">0 and 3</div><div class="l">people missed by the sensitive and strict settings</div></div>
+  </div>
+  <p>The tall bar at day −7 needs some care. That is the first day we counted, so some of those alerts may have started earlier for an unrelated reason.</p>
+
+  <h2>Results from the second study: 68 people</h2>
+  <p>PCovNet+ used the strict setting only, because an app that raises too many false alarms could cause panic. The main question was whether adding the LSTM network, which tracks longer trends, would win back some of the lost sensitivity. It did. The share of people flagged before symptoms rose from 31% to 47%.</p>
+
+  <figure class="wide swipe">
     <img src="../assets/img/blog/pcovnet-detection.svg" alt="Stacked bars for 68 people. CNN-VAE alone: 31% before symptoms, 40% after, 29% not detected. PCovNet+: 47% before, 27% after, 26% not detected." width="840" height="240" loading="lazy">
     <figcaption>When the first alert came in the PCovNet+ study, with and without the LSTM network. Redrawn from Table 1 of the paper.</figcaption>
   </figure>
 
-  <p>Its alerts were rarely outside the period we had marked as infectious, with a precision of 0.993. Recall was much lower, at 0.534, so many hours in that period looked normal to the model.</p>
+  <p>It also caught more of the hours inside the infectious period. Recall rose from 0.39 to 0.58 in the first group of 25 people, and from 0.28 to 0.48 in a new group of 43. That still leaves about half of those hours looking normal to the model.</p>
+  <p>One person shows why the longer view helps. Their resting heart rate rose and fell all winter, with no obvious jump when they got sick.</p>
+
+  <figure class="wide swipe">
+    <img class="paper pad" src="../assets/img/blog/pcovnetplus-fig9-example.jpg" alt="Three charts for one person. Top: resting heart rate with several rises and falls and no clear change at symptom onset on March 6. Middle: the CNN-VAE alone flags only a dip in late February. Bottom: with the LSTM network, alerts run from late February through the infectious period." width="1440" height="1545" loading="lazy">
+    <figcaption>Resting heart rate (a), alerts without the LSTM network (b) and alerts with it (c). Without it, the model only flags a dip in February and misses the illness. Figure from the PCovNet+ paper, © 2023 Elsevier, reused under its COVID-19 resource centre terms.</figcaption>
+  </figure>
+
+
+  <h2>The score depends on which days you count</h2>
+  <p>The paper’s headline precision is 0.993, which sounds close to perfect. It covers only the 14 days after symptoms start. Those days were already labelled infectious, so a high score is expected there. We re-scored the same model on other stretches of the timeline to see how far that number would travel.</p>
+
+  <figure class="wide swipe">
+    <img src="../assets/img/blog/pcovnetplus-precision-days.svg" alt="Bar chart of precision by days scored: days 0 to 14 only 0.993, adding days minus 20 to minus 10 gives 0.701, adding recovery after day 21 gives 0.394, every day after the baseline 0.318." width="860" height="280" loading="lazy">
+    <figcaption>Precision of PCovNet+ on different test days. The middle two bars each add one stretch to days 0 to 14. Drawn from Table 2 of the paper.</figcaption>
+  </figure>
+
+  <p>It drops a lot. When every day after the baseline counts, only about a third of the flagged hours fall on days we labelled infectious. Some of the rest are surely false alarms. Others may be real, because one person can be infected earlier than we assumed and another can take weeks to recover. In the last example, alerts began about two weeks before symptoms, and nobody can say for certain why.</p>
+  <p>So I would trust this kind of model to say “something has changed”, and not to say exactly when an infection starts or ends.</p>
+
+  <h2>Can it tell COVID-19 from other illnesses?</h2>
+  <p>No. In the first study we also ran the model on 10 people with other illnesses and 67 healthy people.</p>
+
+  <figure class="wide swipe">
+    <img class="paper pad" src="../assets/img/blog/pcovnet-fig9-groups.png" alt="Left: change in resting heart rate for COVID-19, other illness and healthy groups, with the two ill groups overlapping. Right: hours flagged, similar for COVID-19 and other illness and close to zero for healthy people." width="1440" height="573" loading="lazy">
+    <figcaption>Left: how far resting heart rate moved from each person’s usual level. Right: how many hours the model flagged. Figure from the PCovNet paper, © 2022 Elsevier, reused under its COVID-19 resource centre terms.</figcaption>
+  </figure>
+
+  <p>Healthy people were mostly left alone, with a typical count of flagged hours close to zero. But the two ill groups look much alike. An alert means “consider getting tested”, not “you have COVID-19”.</p>
 
   <h2>What this can’t do</h2>
   <ul>
-    <li><strong>It can’t name the illness.</strong> Other illnesses move resting heart rate in similar ways. An alert means “consider getting tested”, not “you have COVID-19”.</li>
+    <li><strong>It doesn’t catch everyone.</strong> PCovNet+ gave no alert during the infectious period for about 1 in 4 people.</li>
     <li><strong>Nobody knew the true infection dates.</strong> We estimated the infectious period from published research, and it differs from person to person. The scores depend on that estimate.</li>
     <li><strong>The groups were small.</strong> Results may not carry over to other populations or devices.</li>
   </ul>

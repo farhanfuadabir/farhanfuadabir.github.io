@@ -95,33 +95,68 @@
   <h2>Two branches, one decision</h2>
   <p>An image encoder pretrained on ImageNet turns each ultrasound image into a list of numbers. A small neural network does the same for the clinical inputs. The two are joined end to end, and a final layer makes the prediction.</p>
 
-  <figure class="wide">
+  <figure class="wide swipe">
     <img class="paper" src="../assets/img/blog/bsn-fig1-architecture.png" alt="Diagram: an ultrasound image passes through an image encoder and clinical data through a clinical encoder; the two embeddings are concatenated and passed to a classifier." width="734" height="294" loading="lazy">
     <figcaption>The dual-branch design. Image and clinical embeddings are concatenated before classification. Figure from the paper, CC BY 4.0.</figcaption>
   </figure>
 
-  <p>We tried six image encoders in this design. ConvNeXt had the highest AUC-ROC (0.943), followed by CCT (0.941) and ResNet18 (0.935). ResNet18 had the best accuracy (0.918) and F1-score (0.729).</p>
+  <h2>Which image encoder works best?</h2>
+  <p>The image branch can use almost any vision model, so we tried six well-known ones, all pretrained on ImageNet, and kept everything else the same. Each score is an average over five rounds, and each round was tested on patients the model had not trained on.</p>
+
+  <div class="table"><table>
+    <thead><tr><th>Image encoder</th><th>Accuracy</th><th>F1-score</th><th>AUC-ROC</th><th>95% CI (AUC)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ConvNeXt</strong></td><td>0.910</td><td>0.672</td><td><strong>0.943</strong></td><td>0.884–1.000</td></tr>
+      <tr><td>CCT</td><td>0.902</td><td>0.668</td><td>0.941</td><td>0.863–1.000</td></tr>
+      <tr><td>ResNet18</td><td><strong>0.918</strong></td><td><strong>0.729</strong></td><td>0.935</td><td>0.878–0.992</td></tr>
+      <tr><td>ResNet50</td><td>0.910</td><td>0.707</td><td>0.917</td><td>0.825–1.000</td></tr>
+      <tr><td>EfficientNet-B7</td><td>0.825</td><td>0.547</td><td>0.896</td><td>0.820–0.972</td></tr>
+      <tr><td>VGG16</td><td>0.889</td><td>0.639</td><td>0.889</td><td>0.738–1.000</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>ConvNeXt separated the two groups best overall, so we used it for the rest of the analysis. But ResNet18, one of the smallest models here, had the best accuracy and F1-score. EfficientNet-B7 and VGG16 fell behind, most clearly on F1-score, which suggests they had more trouble with the lopsided classes. With this little data, a bigger model is not a safe bet.</p>
+  <p>Accuracy also hides something important. ConvNeXt’s specificity was 0.95, so it rarely called a benign tumor malignant. Its sensitivity was 0.71, so it missed about 3 in 10 of the borderline and malignant cases. For a tool meant to catch the dangerous ones, that second number is the one to improve.</p>
 
   <h2>What each source adds</h2>
-  <p>Ultrasound carries most of the signal, and clinical data alone is weak. Together they beat either one.</p>
+  <p>To see what the clinical data is worth, we trained the model three ways: on clinical data alone, on ultrasound alone, and on both. Ultrasound carries most of the signal and clinical data alone is weak, but together they beat either one.</p>
 
-  <figure class="wide">
+  <figure class="wide swipe">
     <img src="../assets/img/blog/bsn-modality-auc.svg" alt="Bar chart of AUC-ROC with 95% confidence intervals: clinical data only 0.785, ultrasound only 0.892, ultrasound plus clinical 0.943." width="940" height="245" loading="lazy">
     <figcaption>AUC-ROC by input, using ConvNeXt for images. The intervals are wide and overlap, as expected with 81 patients.</figcaption>
   </figure>
 
-  <p>We also measured influence directly, by blanking out one input at a time and watching how far the prediction moved. Images accounted for about 63% of the change and clinical data for about 37%.</p>
+  <p>The gain was not a quirk of one encoder. When we repeated the comparison with CCT, a very different kind of network, adding clinical data helped even more: AUC-ROC went from 0.859 to 0.941.</p>
+
+  <figure class="wide" style="max-width: 560px">
+    <img class="paper" src="../assets/img/blog/bsn-fig4-roc.png" alt="ROC curves for four models. The two multimodal curves, ConvNeXt with AUC 0.9427 and CCT with AUC 0.9406, sit above the two image-only curves, ConvNeXt 0.8919 and CCT 0.8590." width="1200" height="1000" loading="lazy">
+    <figcaption>ROC curves with ultrasound alone (blue, purple) and with clinical data added (red, orange). Closer to the top left corner is better. Figure from the paper, CC BY 4.0.</figcaption>
+  </figure>
+
+  <p>The dashed line in that figure marks where the two kinds of mistake are equally common. At that point, ConvNeXt was right 88% of the time with clinical data and 83% without it. For CCT it was 85% against 81%.</p>
+
+  <h3>How much does each input sway the answer?</h3>
+  <p>A better score doesn’t tell us how the model uses each input. So we blanked out one input at a time for every case and measured how far the predicted probability moved. On average, the ultrasound image accounted for 63% of the movement and the clinical data for 37%.</p>
+
+  <figure class="wide" style="max-width: 520px">
+    <img class="paper" src="../assets/img/blog/bsn-fig3-contribution.png" alt="Box plot of relative contribution per case. Ultrasound image has a mean of 0.63 and clinical data a mean of 0.37." width="1100" height="786" loading="lazy">
+    <figcaption>Share of the prediction that came from each input, across all validation cases. Figure from the paper, CC BY 4.0.</figcaption>
+  </figure>
+
+  <p>The spread matters as much as the average. In some cases the image did over 80% of the work, and in others clinical data had slightly more say than the scan. That is close to how a clinician works: the image leads, and the patient’s background counts for more when the image is unclear.</p>
 
   <h2>Looking at where the model looks</h2>
-  <p>Class activation maps highlight the parts of an image that drove a prediction. In correct malignant cases, the model focused on the tumor and the uneven tissue around it. In its mistakes, attention was often scattered or misplaced. That makes the maps a useful warning sign, though not proof that a prediction is right.</p>
+  <p>We also wanted to know what the model saw in the images. Score-CAM highlights the parts of an image that drove a prediction.</p>
 
   <figure class="wide">
     <img class="paper" src="../assets/img/blog/bsn-fig2-attribution.jpg" alt="Four ultrasound examples with heat map overlays, covering correct and incorrect predictions for benign and malignant tumors." width="1200" height="669" loading="lazy">
     <figcaption>Attribution maps for the ConvNeXt encoder: correct predictions on top, mistakes below. Warmer colors mean more influence. Figure from the paper, CC BY 4.0.</figcaption>
   </figure>
 
+  <p>In the malignant cases it got right, the model focused on the tumor and the uneven tissue around it. In its mistakes, attention was often scattered or in the wrong place. Scattered attention is a useful warning sign, though a tidy map is not proof that a prediction is right.</p>
+
   <h2>Limitations and what came next</h2>
-  <p>Sixteen borderline or malignant cases is a small number, and all the data came from one hospital. At its operating point the ConvNeXt model had a specificity of 0.95 but a sensitivity of 0.71, so it still missed some of the tumors that matter most. It would need larger, multi-center studies before any clinical use.</p>
+  <p>Sixteen borderline or malignant cases is a small number, and all the data came from one hospital. The model also still misses too many of the tumors that matter most. It would need larger, multi-center studies before any clinical use.</p>
   <p>The clinical side of this work was later published in <a href="https://doi.org/10.1245/s10434-026-19179-y" target="_blank" rel="noopener"><em>Annals of Surgical Oncology</em></a>. Our next study took on the harder question of telling phyllodes tumors from fibroadenomas, with 688 patients from 14 sites. You can read about it in <a href="multimodal-mil-fibroepithelial-tumors.html">Diagnosing fibroepithelial breast tumors at the patient level</a>.</p>
 
   <div class="ack">

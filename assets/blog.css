@@ -69,6 +69,7 @@ figure { margin: 30px 0 36px; }
 figure.wide { max-width: 720px; margin-left: auto; margin-right: auto; }
 figure img, figure svg { display: block; width: 100%; height: auto; border-radius: 6px; }
 figure img.paper { border: 1px solid var(--g-grey-300); background: #fff; }
+figure img.pad { padding: 12px; }
 figcaption { font-size: 14px; line-height: 20px; color: var(--g-grey-700); font-style: italic; padding-top: 10px; text-align: center; max-width: 760px; margin: 0 auto; }
 
 /* quick links block */
@@ -100,3 +101,11 @@ footer.post-foot a { color: var(--g-grey-700); }
 
 /* phone: let the menu drop under the name */
 @media (max-width: 480px) { .bar-in { flex-wrap: wrap; gap: 8px 16px; } .bar .home { white-space: nowrap; } .bar nav { gap: 18px; } }
+
+/* phone: charts and dense figures keep a readable size and scroll sideways */
+@media (max-width: 640px) {
+  figure.swipe { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px; }
+  figure.swipe img { width: 620px; max-width: none; }
+  figure.swipe figcaption { position: sticky; left: 0; }
+  figure.swipe figcaption::before { content: "Swipe to see the whole figure. "; font-style: normal; color: var(--g-grey-900); }
+}
