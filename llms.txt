@@ -56,6 +56,7 @@
 ## Hardware projects
 
 - [ASL dataglove](https://farhanfuadabir.github.io/blog/asl-dataglove.html): a low-cost ESP32 glove with flex and motion sensors that recognizes American Sign Language signs
+- [IV dispenser for burn patients](https://farhanfuadabir.github.io/blog/iv-dispenser.html): a connected IV system at Qatar University with an infrared drip detector, a peristaltic pump flow controller and a load cell urine monitor, on an ESP32 with MQTT
 - [ArcherClock](https://farhanfuadabir.github.io/blog/archerclock.html): a synchronized timer for archery competitions, with Raspberry Pi, MQTT and a custom display driver board
 - [QuizzoBuzz](https://farhanfuadabir.github.io/blog/quizzobuzz.html): a six-terminal quiz buzzer on an AVR microcontroller that connects each terminal with two wires
 - [Line follower robots](https://farhanfuadabir.github.io/blog/line-follower-robots.html): AVR contest robots (2016 to 2019) with custom circuit boards, self-calibrating sensors and PD control in C. Champion at the DUET competition, 2017

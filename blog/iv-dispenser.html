@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>A connected IV dispenser for burn patients · Farhan Fuad Abir</title>
+<meta name="author" content="Farhan Fuad Abir" />
+<meta name="description" content="An IV system that counts drips, controls the flow and measures urine output, with an ESP32 board and a phone app. Built at Qatar University." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="A connected IV dispenser for burn patients" />
+<meta property="og:description" content="An IV system that counts drips, controls the flow and measures urine output, with an ESP32 board and a phone app. Built at Qatar University." />
+<meta property="og:url" content="https://farhanfuadabir.github.io/blog/iv-dispenser.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/pro_pic.jpg" />
+<link rel="canonical" href="https://farhanfuadabir.github.io/blog/iv-dispenser.html" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A connected IV dispenser for burn patients",
+  "description": "An IV system that counts drips, controls the flow and measures urine output, with an ESP32 board and a phone app. Built at Qatar University.",
+  "url": "https://farhanfuadabir.github.io/blog/iv-dispenser.html",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/iv-dispenser-system.svg",
+  "datePublished": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "@id": "https://farhanfuadabir.github.io/#person",
+    "name": "Farhan Fuad Abir",
+    "url": "https://farhanfuadabir.github.io/"
+  },
+  "keywords": [
+    "medical devices",
+    "embedded systems",
+    "IoT",
+    "ESP32",
+    "sensors",
+    "MQTT"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="index.html">Blog</a>
+    <a href="../cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="post">
+  <p class="crumb"><a href="../index.html">Home</a><span>›</span><a href="../projects.html">Projects</a><span>›</span><a href="index.html">Blog</a></p>
+
+  <h1>A connected IV dispenser for burn patients</h1>
+  <p class="byline">December 26, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
+
+  <p class="lead">After a serious burn, a patient needs a lot of fluid, and the right amount keeps changing. At the Qatar University Machine Learning Group, we built an IV dispenser that measures what goes in and what comes out, and lets staff adjust the flow from a phone.</p>
+
+  <div class="quick">
+    <a href="../projects.html">All projects</a>
+  </div>
+
+  <h2>Why measure both ends</h2>
+  <p>Too little fluid is dangerous for a burn patient, and so is too much. Doctors use <strong>urine output</strong> as the guide: <a href="https://www.aafp.org/afp/2025/0800/practice-guidelines-resuscitation-patients-burns" target="_blank" rel="noopener">guidelines from the American Burn Association</a> recommend adjusting the fluid by how much urine the patient passes. Done by hand, that means someone has to keep checking the drip, checking the urine, and resetting the flow.</p>
+  <p>Our system brings those three jobs together.</p>
+
+  <figure class="wide swipe">
+    <img src="../assets/img/blog/iv-dispenser-system.svg" alt="System diagram. An infrared drip detector and a load cell urine monitor send readings to an ESP32 controller, which sets the speed of a peristaltic pump. The controller sends readings to a phone app, and the app sends back the flow rate." width="820" height="372" loading="lazy">
+    <figcaption>How the parts connect. Blue marks the three parts I designed.</figcaption>
+  </figure>
+
+  <h2>The three parts I designed</h2>
+  <ul>
+    <li><strong>Drip detector.</strong> An infrared sensor picks up each falling drop. Counting the drops gives the drip rate.</li>
+    <li><strong>Flow controller.</strong> A peristaltic pump moves the fluid by squeezing the tube with rollers, so the pump never touches the fluid itself. Its speed sets the flow.</li>
+    <li><strong>Urine monitor.</strong> A load cell weighs the collected urine. One milliliter weighs about one gram, so the weight gives the volume.</li>
+  </ul>
+  <p>I then connected them to the online side of the system, so readings and commands could travel in real time.</p>
+
+  <h2>From the bedside to a phone</h2>
+  <p>Md. Ahasan Atick Faisal wrote the software that connects the <strong>ESP32</strong> board, and the Android app. To set up a dispenser, staff pair a phone with it over Bluetooth and enter the room number and Wi-Fi details. After that, it reports over the network using <strong>MQTT</strong>, a lightweight messaging system for connected devices.</p>
+  <p>The app lists every dispenser by room. For each one, it charts the urine output, flow rate and drip rate, and lets staff set a new flow. If a dispenser drops off the network, the system sends an alert with its room number.</p>
+
+  <p>This was a research project. The post describes how we designed it, not results with patients.</p>
+
+</main>
+
+<footer class="post-foot">
+  <span><a href="index.html">← All posts</a></span>
+  <span>© 2026 Farhan Fuad Abir</span>
+</footer>
+
+</body>
+</html>
