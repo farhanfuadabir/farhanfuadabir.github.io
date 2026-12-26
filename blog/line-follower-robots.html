@@ -62,7 +62,7 @@
   <h1>Line follower robots: from a breadboard to a contest win</h1>
   <p class="byline">December 26, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
 
-  <p class="lead">A line follower has one job: stay on the line, and do it fast. Between 2016 and 2019 I kept rebuilding mine, from a breadboard with loose wires to a robot on custom circuit boards. The 2017 version won the line follower competition at DUET in Bangladesh.</p>
+  <p class="lead">A line follower has one job: stay on the line, and do it fast. Between 2016 and 2019 we kept rebuilding ours, from a breadboard with loose wires to a robot on custom circuit boards. The 2017 version won the line follower competition at DUET in Bangladesh.</p>
 
   <div class="quick">
     <a href="https://github.com/farhanfuadabir/Line-Follower-Robot" target="_blank" rel="noopener">Code</a>
@@ -109,7 +109,7 @@
 
   <figure class="wide">
     <img src="../assets/img/blog/lfr-sensor-board.png" alt="Layout of a green sensor board with six infrared sensors in a row and one more in each upper corner, labeled Infrared, designed by FFA." width="1200" height="448" loading="lazy">
-    <figcaption>My 2019 sensor board. Six sensors in a row track the line, and one in each corner watches for turns.</figcaption>
+    <figcaption>Our 2019 sensor board. Six sensors in a row track the line, and one in each corner watches for turns.</figcaption>
   </figure>
 
   <h2>Staying on it</h2>
@@ -118,14 +118,14 @@
     <li><strong>How far off am I?</strong> The further away the line is, the harder the robot steers.</li>
     <li><strong>How fast is that changing?</strong> This damps the steering, so the robot does not swing from side to side.</li>
   </ul>
-  <p>When a bend is too tight for slowing one wheel, the controller runs that wheel backward and the robot pivots. I wrote the firmware in C for an <strong>ATmega32</strong> microcontroller, including the routines for reading the sensors, driving the motors and keeping time.</p>
+  <p>When a bend is too tight for slowing one wheel, the controller runs that wheel backward and the robot pivots. We wrote the firmware in C for an <strong>ATmega32</strong> microcontroller, including the routines for reading the sensors, driving the motors and keeping time.</p>
 
   <h2>Changing with each contest</h2>
   <p>Contests rarely stop at a plain line. The repository holds separate builds for eight events, because each track asked for something different. One 2017 build stops for obstacles and, when the line runs out, follows a wall with sonar until it finds the line again. The 2019 build uses its two outer sensors to recognize sharp turns and junctions.</p>
-  <p>I also designed the boards the robots ran on in Proteus and Eagle: a main board, five sensor arrays, and a set of motor drivers. For one distance sensor I <a href="https://github.com/farhanfuadabir/Sharp-IR-sensor-Curve-Fitting" target="_blank" rel="noopener">measured and fitted its response curve</a>, since its output does not rise evenly with distance.</p>
+  <p>We also designed the boards the robots ran on in Proteus and Eagle: a main board, five sensor arrays, and a set of motor drivers. For one distance sensor we <a href="https://github.com/farhanfuadabir/Sharp-IR-sensor-Curve-Fitting" target="_blank" rel="noopener">measured and fitted its response curve</a>, since its output does not rise evenly with distance.</p>
 
   <h2>Making the tracks, too</h2>
-  <p>Between contests I also worked on the other side of the table. I prepared the line follower rulebooks for the DRMC National Science Carnival in 2018 and 2019, and the scoring criteria for ROBOFEST 2017.</p>
+  <p>Between contests we also worked on the other side of the table. We prepared the line follower rulebooks for the DRMC National Science Carnival in 2018 and 2019, and the scoring criteria for ROBOFEST 2017.</p>
 
   <figure class="wide swipe">
     <img class="paper" src="../assets/img/blog/lfr-track-drmc-2018.png" alt="Track map from start to finish with curves, a bridge, an obstacle, nested rectangles, two gaps in the line, a section with white line on black, and a zigzag." width="1002" height="501" loading="lazy">
