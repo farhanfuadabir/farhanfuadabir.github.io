@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>Pet Robot: a companion that follows a ball · Farhan Fuad Abir</title>
+<meta name="author" content="Farhan Fuad Abir" />
+<meta name="description" content="A four-wheeled companion robot that finds a colored ball with a camera and follows it, built with a Raspberry Pi, Python and OpenCV." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Pet Robot: a companion that follows a ball" />
+<meta property="og:description" content="A four-wheeled companion robot that finds a colored ball with a camera and follows it, built with a Raspberry Pi, Python and OpenCV." />
+<meta property="og:url" content="https://farhanfuadabir.github.io/blog/pet-robot.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/blog/pet-robot-face.jpg" />
+<link rel="canonical" href="https://farhanfuadabir.github.io/blog/pet-robot.html" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Pet Robot: a companion that follows a ball",
+  "description": "A four-wheeled companion robot that finds a colored ball with a camera and follows it, built with a Raspberry Pi, Python and OpenCV.",
+  "url": "https://farhanfuadabir.github.io/blog/pet-robot.html",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/pet-robot-face.jpg",
+  "datePublished": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "@id": "https://farhanfuadabir.github.io/#person",
+    "name": "Farhan Fuad Abir",
+    "url": "https://farhanfuadabir.github.io/"
+  },
+  "keywords": [
+    "robotics",
+    "computer vision",
+    "OpenCV",
+    "Raspberry Pi",
+    "Python",
+    "MQTT"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="index.html">Blog</a>
+    <a href="../cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="post">
+  <p class="crumb"><a href="../index.html">Home</a><span>›</span><a href="../projects.html">Projects</a><span>›</span><a href="index.html">Blog</a></p>
+
+  <h1>Pet Robot: a companion that follows a ball</h1>
+  <p class="byline">December 26, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
+
+  <p class="lead">We wanted a robot that behaves a little like a pet: show it a ball, and it comes after it. I built it in 2018 with Md. Ahasan Atick Faisal at FabLab, University of Dhaka. It finds the ball with a camera and drives itself on four wheels.</p>
+
+  <div class="quick">
+    <a href="https://youtu.be/cpfAgBdUDX8" target="_blank" rel="noopener">Video demo</a>
+    <a href="../projects.html">All projects</a>
+  </div>
+
+  <div class="photos tall">
+    <figure>
+      <img class="paper" src="../assets/img/blog/pet-robot-front.jpg" alt="A black boxy robot seen from the front, with two large round eyes glowing pink, a square head on a short neck, and wheels on each side." width="900" height="1096">
+    </figure>
+    <figure>
+      <img class="paper" src="../assets/img/blog/pet-robot-side.jpg" alt="The same robot from an angle, showing its head, its layered body with cables inside, and two of its wheels." width="900" height="1096">
+    </figure>
+  </div>
+
+  <h2>How it follows</h2>
+  <p>A <strong>Raspberry Pi</strong> on board handles both the vision and the driving. For every camera frame, a Python program using <strong>OpenCV</strong> does four things:</p>
+  <ol>
+    <li><strong>Look for the color.</strong> It keeps only the pixels that match the ball.</li>
+    <li><strong>Pick the ball.</strong> It takes the largest matching patch and fits a circle around it, ignoring anything tiny.</li>
+    <li><strong>Judge where it is.</strong> The position in the frame gives the direction. The size of the circle gives a rough distance, since closer things look bigger.</li>
+    <li><strong>Move.</strong> If the ball is too far to one side, the wheels turn the robot toward it.</li>
+  </ol>
+  <p>In another version, a small servo motor turns the camera to keep the ball in view.</p>
+
+  <figure style="max-width: 474px; margin-left: auto; margin-right: auto;">
+    <a href="https://youtu.be/cpfAgBdUDX8" target="_blank" rel="noopener"><img class="paper" src="../assets/img/blog/pet-robot-video.jpg" alt="Play the video: the robot without its head, a webcam on top, facing a tennis ball on the floor." width="474" height="297" loading="lazy"></a>
+    <figcaption>Following a tennis ball, here with a webcam on top and no head yet. <a href="https://youtu.be/cpfAgBdUDX8" target="_blank" rel="noopener">Watch the video</a>.</figcaption>
+  </figure>
+
+  <h2>Beyond the ball</h2>
+  <p>The larger aim was a robot that could follow a person. We tried out face and full-body detection for that, using OpenCV’s ready-made detectors. We also added a manual mode, where simple commands sent over the network with <strong>MQTT</strong> drive the robot forward, back, left and right.</p>
+
+</main>
+
+<footer class="post-foot">
+  <span><a href="index.html">← All posts</a></span>
+  <span>© 2026 Farhan Fuad Abir</span>
+</footer>
+
+</body>
+</html>

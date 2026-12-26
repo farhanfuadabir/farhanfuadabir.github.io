@@ -15,7 +15,7 @@
 - Agentic AI and LLMs: LLM agents, agent memory and knowledge bases, human-in-the-loop annotation, LLM-assisted feature extraction
 - Evaluation and explainability: patient-grouped cross-validation, confidence intervals, ablation studies, class activation maps
 - Data: breast ultrasound, endoscopic ultrasound video, clinical tabular data, smartwatch data, PPG, ECG, IMU and flex sensors, time series
-- Frameworks and tools: PyTorch, TensorFlow, Keras, scikit-learn, CVAT, Django, Git, Linux
+- Frameworks and tools: PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, CVAT, Django, Git, Linux
 - Programming: Python, C/C++, MATLAB, HTML/CSS
 - Embedded systems: ESP32, AVR, Arduino, Raspberry Pi, firmware, PCB design (Proteus, Eagle), sensor calibration, PID motor control, IoT devices
 
@@ -59,6 +59,7 @@
 - [ArcherClock](https://farhanfuadabir.github.io/blog/archerclock.html): a synchronized timer for archery competitions, with Raspberry Pi, MQTT and a custom display driver board
 - [QuizzoBuzz](https://farhanfuadabir.github.io/blog/quizzobuzz.html): a six-terminal quiz buzzer on an AVR microcontroller that connects each terminal with two wires
 - [Line follower robots](https://farhanfuadabir.github.io/blog/line-follower-robots.html): AVR contest robots (2016 to 2019) with custom circuit boards, self-calibrating sensors and PD control in C. Champion at the DUET competition, 2017
+- [Pet Robot](https://farhanfuadabir.github.io/blog/pet-robot.html): a four-wheeled Raspberry Pi robot (2018) that finds a colored ball with OpenCV and follows it, with a manual mode over MQTT
 
 ## Pages
 
