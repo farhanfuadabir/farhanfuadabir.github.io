@@ -49,6 +49,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://farhanfuadabir.github.io/blog/line-follower-robots.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://farhanfuadabir.github.io/offline.html</loc>
     <priority>0.4</priority>
   </url>

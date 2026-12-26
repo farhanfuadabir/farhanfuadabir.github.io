@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>Line follower robots: from a breadboard to a contest win · Farhan Fuad Abir</title>
+<meta name="author" content="Farhan Fuad Abir" />
+<meta name="description" content="Three years of line follower robots built on AVR microcontrollers, with custom sensor and main boards, self-calibration and PD control written in C." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Line follower robots: from a breadboard to a contest win" />
+<meta property="og:description" content="Three years of line follower robots built on AVR microcontrollers, with custom sensor and main boards, self-calibration and PD control written in C." />
+<meta property="og:url" content="https://farhanfuadabir.github.io/blog/line-follower-robots.html" />
+<meta property="og:image" content="https://farhanfuadabir.github.io/assets/img/blog/lfr-duet-2017.jpg" />
+<link rel="canonical" href="https://farhanfuadabir.github.io/blog/line-follower-robots.html" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Line follower robots: from a breadboard to a contest win",
+  "description": "Three years of line follower robots built on AVR microcontrollers, with custom sensor and main boards, self-calibration and PD control written in C.",
+  "url": "https://farhanfuadabir.github.io/blog/line-follower-robots.html",
+  "image": "https://farhanfuadabir.github.io/assets/img/blog/lfr-duet-2017.jpg",
+  "datePublished": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "@id": "https://farhanfuadabir.github.io/#person",
+    "name": "Farhan Fuad Abir",
+    "url": "https://farhanfuadabir.github.io/"
+  },
+  "keywords": [
+    "robotics",
+    "embedded systems",
+    "AVR",
+    "PID control",
+    "PCB design",
+    "sensor calibration"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="../index.html">Farhan Fuad Abir</a>
+  <nav aria-label="Sections">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="index.html">Blog</a>
+    <a href="../cv.html">CV</a>
+  </nav>
+</div></div>
+
+<main class="post">
+  <p class="crumb"><a href="../index.html">Home</a><span>›</span><a href="../projects.html">Projects</a><span>›</span><a href="index.html">Blog</a></p>
+
+  <h1>Line follower robots: from a breadboard to a contest win</h1>
+  <p class="byline">December 26, 2026<br>Posted by <b>Farhan Fuad Abir</b>, PhD Researcher, University of Central Florida</p>
+
+  <p class="lead">A line follower has one job: stay on the line, and do it fast. Between 2016 and 2019 I kept rebuilding mine, from a breadboard with loose wires to a robot on custom circuit boards. The 2017 version won the line follower competition at DUET in Bangladesh.</p>
+
+  <div class="quick">
+    <a href="https://github.com/farhanfuadabir/Line-Follower-Robot" target="_blank" rel="noopener">Code</a>
+    <a href="https://github.com/farhanfuadabir/PCB-Designs" target="_blank" rel="noopener">Circuit boards</a>
+    <a href="../projects.html">All projects</a>
+  </div>
+
+  <figure class="wide">
+    <img class="paper" src="../assets/img/blog/lfr-duet-2017.jpg" alt="A small flat robot with two red wheels, a blue battery at the back, a green main board with a large microcontroller, and a wide sensor board at the front." width="1400" height="934">
+    <figcaption>The 2017 contest robot: battery over the wheels, main board in the middle, sensor board at the front.</figcaption>
+  </figure>
+
+  <div class="numbers">
+    <div><div class="v">8</div><div class="l">infrared sensors reading the line</div></div>
+    <div><div class="v">5 s</div><div class="l">of self-calibration at start-up</div></div>
+    <div><div class="v">1st</div><div class="l">place at DUET, 2017</div></div>
+  </div>
+
+  <h2>Rebuilding the same robot</h2>
+  <p>The electronics changed the most. The breadboard became a hand-soldered board, and within a few months that became a set of printed circuit boards. The sensors, the batteries and the wheels changed along the way too.</p>
+
+  <div class="photos">
+    <figure>
+      <img class="paper" src="../assets/img/blog/lfr-v1-breadboard.jpg" alt="A round white robot base with a breadboard, a microcontroller, AA batteries and many loose wires." width="800" height="600" loading="lazy">
+      <figcaption>First version: a breadboard and AA batteries.</figcaption>
+    </figure>
+    <figure>
+      <img class="paper" src="../assets/img/blog/lfr-v3-sonar.jpg" alt="A white robot with a hand-soldered board, a Bluetooth module and an ultrasonic sensor at the front." width="800" height="600" loading="lazy">
+      <figcaption>June 2016: a hand-soldered board with sonar and Bluetooth.</figcaption>
+    </figure>
+    <figure>
+      <img class="paper" src="../assets/img/blog/lfr-v5-pcb.jpg" alt="A compact robot seen from above, with a green printed circuit board connected directly to a sensor board and a battery." width="800" height="600" loading="lazy">
+      <figcaption>September 2016: printed circuit boards.</figcaption>
+    </figure>
+    <figure>
+      <img class="paper" src="../assets/img/blog/lfr-bup-2019.jpg" alt="A black robot with orange wheels, a green main board, an ultrasonic sensor at the front and a small distance sensor on each side." width="800" height="612" loading="lazy">
+      <figcaption>April 2019: the last one, with obstacle sensors on three sides.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Seeing the line</h2>
+  <p>The contest robots read the floor with eight infrared sensors under the front edge. Each one shines light at the floor and measures how much comes back. White reflects well and black does not.</p>
+  <p>The catch is that every floor, every room and every sensor is slightly different. Fixed limits that work at home can fail in a contest hall. So from 2017 on, the robot starts by <strong>spinning on the spot for five seconds</strong> while each sensor records the brightest and darkest values it sees. The midpoint becomes that sensor’s own limit between line and floor.</p>
+
+  <figure class="wide">
+    <img src="../assets/img/blog/lfr-sensor-board.png" alt="Layout of a green sensor board with six infrared sensors in a row and one more in each upper corner, labeled Infrared, designed by FFA." width="1200" height="448" loading="lazy">
+    <figcaption>My 2019 sensor board. Six sensors in a row track the line, and one in each corner watches for turns.</figcaption>
+  </figure>
+
+  <h2>Staying on it</h2>
+  <p>The robot averages the positions of the sensors that see the line. That gives one number: how far the line is from the center. A <strong>PD controller</strong> turns the number into motor speeds, using two questions:</p>
+  <ul>
+    <li><strong>How far off am I?</strong> The further away the line is, the harder the robot steers.</li>
+    <li><strong>How fast is that changing?</strong> This damps the steering, so the robot does not swing from side to side.</li>
+  </ul>
+  <p>When a bend is too tight for slowing one wheel, the controller runs that wheel backward and the robot pivots. I wrote the firmware in C for an <strong>ATmega32</strong> microcontroller, including the routines for reading the sensors, driving the motors and keeping time.</p>
+
+  <h2>Changing with each contest</h2>
+  <p>Contests rarely stop at a plain line. The repository holds separate builds for eight events, because each track asked for something different. One 2017 build stops for obstacles and, when the line runs out, follows a wall with sonar until it finds the line again. The 2019 build uses its two outer sensors to recognize sharp turns and junctions.</p>
+  <p>I also designed the boards the robots ran on in Proteus and Eagle: a main board, five sensor arrays, and a set of motor drivers. For one distance sensor I <a href="https://github.com/farhanfuadabir/Sharp-IR-sensor-Curve-Fitting" target="_blank" rel="noopener">measured and fitted its response curve</a>, since its output does not rise evenly with distance.</p>
+
+  <h2>Making the tracks, too</h2>
+  <p>Between contests I also worked on the other side of the table. I prepared the line follower rulebooks for the DRMC National Science Carnival in 2018 and 2019, and the scoring criteria for ROBOFEST 2017.</p>
+
+  <figure class="wide swipe">
+    <img class="paper" src="../assets/img/blog/lfr-track-drmc-2018.png" alt="Track map from start to finish with curves, a bridge, an obstacle, nested rectangles, two gaps in the line, a section with white line on black, and a zigzag." width="1002" height="501" loading="lazy">
+    <figcaption>The final round track for DRMC 2018, on a 4.8 by 2.4 meter board. It has a bridge, an obstacle, two gaps, and a stretch where the colors swap.</figcaption>
+  </figure>
+
+  <p>The firmware for every contest, along with the track drawings, is on <a href="https://github.com/farhanfuadabir/Line-Follower-Robot" target="_blank" rel="noopener">GitHub</a>. The board files are in <a href="https://github.com/farhanfuadabir/PCB-Designs" target="_blank" rel="noopener">a separate repository</a>.</p>
+
+</main>
+
+<footer class="post-foot">
+  <span><a href="index.html">← All posts</a></span>
+  <span>© 2026 Farhan Fuad Abir</span>
+</footer>
+
+</body>
+</html>

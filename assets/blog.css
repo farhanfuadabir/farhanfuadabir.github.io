@@ -102,6 +102,12 @@ footer.post-foot a { color: var(--g-grey-700); }
 /* phone: let the menu drop under the name */
 @media (max-width: 480px) { .bar-in { flex-wrap: wrap; gap: 8px 16px; } .bar .home { white-space: nowrap; } .bar nav { gap: 18px; } }
 
+/* small photos side by side */
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; margin: 26px 0 36px; }
+.photos figure { margin: 0; }
+.photos img { aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 480px) { .photos { grid-template-columns: 1fr; } }
+
 /* phone: charts and dense figures keep a readable size and scroll sideways */
 @media (max-width: 640px) {
   figure.swipe { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px; }
